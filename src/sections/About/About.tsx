@@ -4,9 +4,8 @@ import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './About.module.css';
 
 /**
- * About: the prose on the left, and beside it a sticker for each thing
- * that actually breaks on a managed Windows endpoint. That list is the
- * job description.
+ * About: the prose on the left, and beside it a sticker for each part of
+ * an LLM system I spend my time on.
  */
 export function About({ reduced }: { reduced: boolean }) {
   const scope = useRef<HTMLElement>(null);
@@ -41,7 +40,7 @@ export function About({ reduced }: { reduced: boolean }) {
         </div>
 
         <div className={styles.aside}>
-          <p className={styles.asideTitle}>Things I debug for fun (and for work)</p>
+          <p className={styles.asideTitle}>The parts of an LLM app I obsess over</p>
           <ul className={styles.tags}>
             {about.tags.map((tag) => (
               <li key={tag} className={styles.tag}>

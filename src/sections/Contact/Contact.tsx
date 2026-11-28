@@ -36,7 +36,7 @@ export function Contact({ reduced, onOpenResume }: { reduced: boolean; onOpenRes
           {chapters.contact.title}
         </h2>
         <p className={styles.lead}>
-          Got a role, a project, or a bug that only breaks on real machines? I reply fast.
+          Got a role, an LLM project, or a model that keeps making things up? I reply fast.
         </p>
 
         <a className={styles.big} href={`mailto:${profile.email}`}>

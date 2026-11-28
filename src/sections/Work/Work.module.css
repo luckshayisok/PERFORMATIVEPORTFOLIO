@@ -208,3 +208,18 @@
     right: -8px;
   }
 }
+
+/* the small sticker that marks projects with an LLM at the core */
+.llm {
+  align-self: flex-start;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--butter);
+  border: 3px solid var(--paper);
+  box-shadow: var(--die);
+  rotate: -3deg;
+  margin-bottom: 2px;
+}

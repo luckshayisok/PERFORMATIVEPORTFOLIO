@@ -18,11 +18,11 @@ export const profile = {
   resumeName: 'Lakshya-Maheshwari-Resume.pdf',
   githubDisplay: 'github.com/luckshayisok',
   bio: [
-    'I work full-stack on an AI-powered IT helpdesk platform, mostly on the parts users never see: silent installers, fixer scripts that run in SYSTEM context, Django REST backends, and the NLU layer that decides what a request actually means.',
-    'Most of what I do is debugging things that only break on real machines. Windows session boundaries, exec scoping, installer exit codes, notification identifiers. I like that category of problem.',
+    'I work full-stack on an AI-powered IT helpdesk platform, mostly on the language side: the NLU layer that decides what a request actually means, and the retrieval behind client bots, including a cascading knowledge-base and FAQ RAG fallback.',
+    'Outside work it is mostly LLM projects: semantic search over company documents, a code copilot that chunks by function instead of by character count, and an interview coach that listens to you answer and grades it.',
   ],
   bioTail:
-    'Outside work I build small tools for my own annoyances, and I spend more time on frontend animation than a backend engineer probably should.',
+    'I care about the unglamorous parts: how text gets chunked, which embedding model fits, how fast an answer comes back, and how to stop a model from confidently making things up.',
 } as const;
 
 /* ---- the hero ----
@@ -33,17 +33,17 @@ export type StickerTone = 'butter' | 'pink' | 'mint' | 'paper' | 'ink';
 export type StickerShape = 'pill' | 'circle' | 'tag';
 
 export const hero = {
-  role: 'Software engineer',
-  tagline: 'I build the parts users never see.',
+  role: 'Software engineer building with LLMs',
+  tagline: 'I build LLM systems that answer from real data.',
   intro:
-    'Software engineer in Delhi. I build IT automation and conversational AI: Python endpoint scripts, Rasa bots, Django APIs and Electron apps.',
+    'Software engineer in Delhi building with LLMs: RAG pipelines, semantic search, conversational AI and voice agents that answer from real data instead of guessing.',
   stickers: [
-    { text: 'IT automation', shape: 'pill', tone: 'butter', x: 50, y: 6, rot: -8 },
-    { text: 'exit 3010 is a success, actually', shape: 'circle', tone: 'pink', x: 70, y: 40, rot: 6 },
-    { text: 'Rasa bots that get it', shape: 'tag', tone: 'mint', x: 4, y: 80, rot: -4 },
+    { text: 'RAG pipelines', shape: 'pill', tone: 'butter', x: 50, y: 6, rot: -8 },
+    { text: 'hallucinations down 40%', shape: 'circle', tone: 'pink', x: 70, y: 40, rot: 6 },
+    { text: 'voice agents that talk back', shape: 'tag', tone: 'mint', x: 4, y: 80, rot: -4 },
     { text: '😎', shape: 'circle', tone: 'butter', x: 82, y: 8, rot: 12, big: true },
-    { text: 'runs in SYSTEM context', shape: 'pill', tone: 'ink', x: 44, y: 76, rot: 3 },
-    { text: 'runs on chai', shape: 'tag', tone: 'mint', x: 28, y: 4, rot: 9 },
+    { text: 'answers in under 350ms', shape: 'pill', tone: 'ink', x: 44, y: 76, rot: 3 },
+    { text: 'runs on Diet Coke', shape: 'tag', tone: 'paper', x: 28, y: 4, rot: 9 },
   ] as { text: string; shape: StickerShape; tone: StickerTone; x: number; y: number; rot: number; big?: boolean }[],
 } as const;
 
@@ -55,19 +55,17 @@ export const chapters = {
   contact: { no: 'Contact', title: 'Let’s build something' },
 } as const;
 
-/* ---- the about plate ----
-   The annotations printed around the figure drawing. These are the
-   things that actually go wrong on a managed Windows endpoint, which is
-   the point: the labels are the job, not decoration. */
+/* ---- the about stickers ----
+   The parts of an LLM system I actually spend my time on. */
 export const about = {
   tags: [
-    'Session boundaries',
-    'System context',
-    'Exit codes',
-    'Exec scoping',
-    'Notification ids',
-    'Silent installers',
-    'Small tools',
+    'Chunking strategy',
+    'Embedding models',
+    'Vector search',
+    'Prompt engineering',
+    'Hallucinations',
+    'Answer latency',
+    'Intent detection',
   ],
 } as const;
 
@@ -114,6 +112,8 @@ export type WorkItem = {
   plate: PlateKind;
   /** the emoji printed on the project's corner sticker */
   emoji: string;
+  /** an LLM sits at the core of it, so it gets the 'LLM inside' sticker */
+  llm?: boolean;
   commits?: number;
 };
 
@@ -123,6 +123,7 @@ export const work: WorkItem[] = [
     id: 'VRT 06-25-04',
     slug: 'veritas-rag',
     emoji: '🔎',
+    llm: true,
     label: 'PERSONAL',
     name: 'Veritas-RAG',
     tagline: 'Semantic search over a company’s own documents.',
@@ -150,16 +151,41 @@ export const work: WorkItem[] = [
     plate: 'weave',
   },
   {
+    code: 'CPL',
+    id: 'CPL 08-26-10',
+    slug: 'code-copilot',
+    emoji: '🧠',
+    llm: true,
+    label: 'PERSONAL',
+    name: 'Code Copilot',
+    tagline: 'Ask a codebase questions, get answers from the real code.',
+    year: '2026',
+    role: 'Author',
+    tags: ['RAG', 'tree-sitter', 'Chroma', 'Gemini Flash'],
+    summary: [
+      'Semantic search over codebases. Instead of splitting files every few hundred characters, a tree-sitter AST chunker cuts along function and class boundaries, so every chunk is a piece of code that makes sense on its own.',
+      'Chunks are embedded with MiniLM and stored in Chroma; Gemini Flash writes the answer from the code that comes back, so it points at functions that actually exist.',
+    ],
+    highlights: [
+      'AST-aware chunking with tree-sitter: a chunk is a whole function or class, never half of one.',
+      'MiniLM embeddings in a Chroma store for semantic search over the repository.',
+      'Gemini Flash answers from the retrieved code rather than from memory.',
+    ],
+    stack: ['Python', 'tree-sitter', 'MiniLM', 'Chroma', 'Gemini Flash'],
+    plate: 'graph',
+  },
+  {
     code: 'PRP',
     id: 'PRP 09-26-05',
     slug: 'prepify',
     emoji: '🎤',
+    llm: true,
     label: 'PERSONAL',
     name: 'Prepify',
     tagline: 'An AI interview coach that talks back.',
     year: '2026',
     role: 'Author',
-    tags: ['Next.js', 'TypeScript', 'Voice AI', 'Monaco'],
+    tags: ['LLM grading', 'Voice AI', 'Next.js', 'Monaco'],
     summary: [
       'An interview coach with three rounds: timed MCQs generated for any topic and difficulty, a spoken voice interview, and a coding round in a Monaco editor.',
       'Answers are scored server-side with explanations and a per-topic weak-area breakdown. Voice transcripts are graded on communication, technical accuracy, STAR structure, confidence and filler words.',
@@ -243,31 +269,6 @@ export const work: WorkItem[] = [
     commits: 13,
   },
   {
-    code: 'JOB',
-    id: 'JOB 07-26-08',
-    slug: 'job-monitor',
-    emoji: '📨',
-    label: 'PERSONAL',
-    name: 'Job Monitor',
-    tagline: 'Watches Naukri, then applies from WhatsApp.',
-    year: '2026',
-    role: 'Author',
-    tags: ['Python', 'Automation', 'SQLite', 'WhatsApp'],
-    summary: [
-      'Scrapes Naukri search results through a logged-in browser session, filters by skills, experience, location, remote or hybrid, blacklist, whitelist and recency, then pushes what survives to Telegram, Discord, email or WhatsApp.',
-      'Every result is deduped against a local SQLite database, so the same job never arrives twice. Replying “apply 3” on WhatsApp submits a one-click application.',
-    ],
-    highlights: [
-      'Session-based scraping — no password is ever stored.',
-      'SQLite dedupe so a listing is only ever delivered once.',
-      'Reply-to-apply over WhatsApp, driving the one-click application flow.',
-    ],
-    stack: ['Python', 'Browser automation', 'SQLite', 'Telegram', 'WhatsApp'],
-    repo: 'https://github.com/luckshayisok/job_automation',
-    plate: 'weave',
-    commits: 1,
-  },
-  {
     code: 'KZN',
     id: 'KZN 08-26-09',
     slug: 'kaizen',
@@ -301,6 +302,31 @@ export const work: WorkItem[] = [
     plate: 'orbits',
     commits: 7,
   },
+  {
+    code: 'JOB',
+    id: 'JOB 07-26-08',
+    slug: 'job-monitor',
+    emoji: '📨',
+    label: 'PERSONAL',
+    name: 'Job Monitor',
+    tagline: 'Watches Naukri, then applies from WhatsApp.',
+    year: '2026',
+    role: 'Author',
+    tags: ['Python', 'Automation', 'SQLite', 'WhatsApp'],
+    summary: [
+      'Scrapes Naukri search results through a logged-in browser session, filters by skills, experience, location, remote or hybrid, blacklist, whitelist and recency, then pushes what survives to Telegram, Discord, email or WhatsApp.',
+      'Every result is deduped against a local SQLite database, so the same job never arrives twice. Replying “apply 3” on WhatsApp submits a one-click application.',
+    ],
+    highlights: [
+      'Session-based scraping — no password is ever stored.',
+      'SQLite dedupe so a listing is only ever delivered once.',
+      'Reply-to-apply over WhatsApp, driving the one-click application flow.',
+    ],
+    stack: ['Python', 'Browser automation', 'SQLite', 'Telegram', 'WhatsApp'],
+    repo: 'https://github.com/luckshayisok/job_automation',
+    plate: 'weave',
+    commits: 1,
+  },
 ];
 
 export type StackRow = {
@@ -315,72 +341,67 @@ export type StackRow = {
 
 export const stack: StackRow[] = [
   {
+    code: 'LLM',
+    id: 'LLM 01-26-01',
+    title: 'LLMs & RAG',
+    colA: [
+      'Retrieval-Augmented Generation',
+      'LLM integration (Gemini API)',
+      'Prompt engineering',
+      'Semantic search',
+    ],
+    colB: ['Vector embeddings', 'Cosine similarity', 'Voice agents (Vapi)'],
+    from: 'ASK',
+    to: 'ANS',
+  },
+  {
+    code: 'AIT',
+    id: 'AIT 02-26-02',
+    title: 'AI tooling',
+    colA: ['LangChain', 'Sentence-Transformers', 'MiniLM', 'tree-sitter'],
+    colB: ['FAISS', 'Chroma', 'NumPy', 'Pandas'],
+    from: 'TXT',
+    to: 'VEC',
+  },
+  {
     code: 'LNG',
-    id: 'LNG 01-26-01',
+    id: 'LNG 03-26-03',
     title: 'Languages',
-    colA: ['Python', 'JavaScript'],
-    colB: ['Java', 'Windows Batch Scripting'],
+    colA: ['Python', 'TypeScript', 'JavaScript'],
+    colB: ['Java'],
     from: 'SRC',
     to: 'RUN',
   },
   {
     code: 'FRM',
-    id: 'FRM 02-26-02',
-    title: 'Frameworks & Libraries',
-    colA: [
-      'React.js',
-      'Node.js',
-      'Django',
-      'Express.js',
-      'Redux Toolkit',
-      'RTK Query',
-      'Electron.js',
-    ],
-    colB: [
-      'Rasa (NLU)',
-      'LangChain',
-      'Sentence-Transformers',
-      'NumPy',
-      'Pandas',
-      'Matplotlib',
-    ],
+    id: 'FRM 04-26-04',
+    title: 'Frameworks',
+    colA: ['React.js', 'Next.js', 'Node.js', 'Express.js'],
+    colB: ['Django', 'Electron.js', 'Redux Toolkit'],
     from: 'API',
     to: 'APP',
   },
   {
     code: 'DAT',
-    id: 'DAT 03-26-03',
+    id: 'DAT 05-26-05',
     title: 'Databases',
-    colA: ['PostgreSQL', 'SQL'],
+    colA: ['PostgreSQL', 'SQL', 'Prisma'],
     colB: ['MongoDB', 'FAISS (Vector DB)'],
     from: 'ROW',
     to: 'IDX',
   },
   {
-    code: 'RAG',
-    id: 'RAG 04-26-04',
-    title: 'AI / ML & RAG',
-    colA: [
-      'Retrieval-Augmented Generation',
-      'LLM integration (Gemini API)',
-      'Semantic search',
-    ],
-    colB: ['Vector embeddings', 'Cosine similarity', 'Prompt engineering'],
-    from: 'ASK',
-    to: 'ANS',
-  },
-  {
     code: 'DEV',
-    id: 'DEV 05-26-05',
-    title: 'Dev Tools & Platforms',
+    id: 'DEV 06-26-06',
+    title: 'Dev tools',
     colA: ['Git', 'GitHub', 'VS Code'],
-    colB: ['Postman', 'Windows Services', 'CI/CD basics'],
+    colB: ['Postman', 'CI/CD basics'],
     from: 'DIF',
     to: 'SHP',
   },
   {
     code: 'CRS',
-    id: 'CRS 06-26-06',
+    id: 'CRS 07-26-07',
     title: 'Coursework',
     colA: ['Data Structures & Algorithms', 'Operating Systems', 'DBMS'],
     colB: ['Computer Networks', 'OOP'],

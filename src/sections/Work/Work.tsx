@@ -46,7 +46,7 @@ export function Work({ reduced }: { reduced: boolean }) {
             {chapters.work.title}
           </h2>
           <p className={styles.note}>
-            Things I've built outside work. Live where there's something to visit, source where the code is mine to share.
+            LLM projects first, then the rest. Live where there's something to visit, code where it's mine to share.
           </p>
         </header>
 
@@ -80,6 +80,8 @@ export function Work({ reduced }: { reduced: boolean }) {
                   </picture>
                 </div>
               )}
+
+              {item.llm && <span className={styles.llm}>LLM inside</span>}
 
               <h3 className={styles.name}>
                 <Link className={styles.nameLink} to={`/work/${item.slug}`}>
