@@ -1,7 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/Header/Header';
-import { Cursor } from './components/Cursor/Cursor';
 import { TransitionProvider } from './components/Transition/Transition';
 import { SmoothScrollProvider } from './lib/SmoothScroll';
 import { useReducedMotion } from './lib/useReducedMotion';
@@ -15,21 +14,8 @@ const WorkDetail = lazy(() =>
   import('./pages/WorkDetail').then((m) => ({ default: m.WorkDetail })),
 );
 
-function usePrecisePointer() {
-  const [fine, setFine] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const on = () => setFine(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return fine;
-}
-
 function Shell({ reduced }: { reduced: boolean }) {
   const location = useLocation();
-  const finePointer = usePrecisePointer();
 
   // layout changes on every route swap — let ScrollTrigger re-measure
   useEffect(() => {
@@ -55,8 +41,6 @@ function Shell({ reduced }: { reduced: boolean }) {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-
-      <Cursor enabled={finePointer && !reduced} />
     </TransitionProvider>
   );
 }

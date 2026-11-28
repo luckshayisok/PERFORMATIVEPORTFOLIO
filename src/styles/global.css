@@ -1,104 +1,55 @@
 /* ============================================================
-   GLOBAL — ink on paper
-   One drawing language for the whole site: black ink, cross-hatch
-   shading and a warm paper ground. Four faces, each with one job:
-     cond    → Anton            the wordmark, nowhere else
-     display → Instrument Serif headlines
-     mono    → Space Mono       labels, codes, metadata, UI
-     sans    → Inter            running prose
+   GLOBAL — sticker bomb
+   A periwinkle desk covered in die-cut stickers: thick navy ink
+   outlines, white die-cut borders, hard offset shadows and four loud
+   sticker colours. One family, Bricolage Grotesque, does everything;
+   its width axis squeezes the display type and relaxes the prose.
    ============================================================ */
 
-@font-face {
-  font-family: 'Anton';
-  src: url('/fonts/anton-latin.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  /* `block`, not `swap`: the wordmark is set enormous, so one frame of a
-     fallback face is a very visible jump. The file is preloaded. */
-  font-display: block;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
-}
-
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
-}
-
-@font-face {
-  font-family: 'Space Mono';
-  src: url('/fonts/space-mono-latin.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
-}
-
-@font-face {
-  font-family: 'Space Mono';
-  src: url('/fonts/space-mono-700-latin.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122;
-}
-
 :root {
-  /* ---- ink and paper ----
-     The whole site is one drawing, so there is one ground and one ink.
-     --accent is the single second pen: small marks, links, focus rings.
-     It measures 6.2:1 on the paper, so it is safe at any size. */
-  --paper: #faf8f4;
-  --paper-2: #f1ede5;
-  --ink: #121110;
-  --accent: #b83a22;
+  /* ---- the desk and the stickers ---- */
+  --sky: #b9c6ff;
+  --pink: #ff5da8;
+  --butter: #ffe66b;
+  --mint: #7cf2c2;
+  --ink: #1b1a55;
+  --paper: #ffffff;
 
-  --bg: var(--paper);
+  /* older names kept so every module reads from the same palette */
+  --paper-2: #e6eaff;
+  --accent: #d6246e; /* pink darkened for text: 5.1:1 on white */
+  --bg: var(--sky);
   --fg: var(--ink);
-  --fg-mid: rgba(18, 17, 16, 0.78);
-  --fg-dim: rgba(18, 17, 16, 0.6);
-  --rule: rgba(18, 17, 16, 0.22);
-  --rule-soft: rgba(18, 17, 16, 0.1);
+  --fg-mid: rgba(27, 26, 85, 0.86);
+  --fg-dim: rgba(27, 26, 85, 0.7);
+  --rule: rgba(27, 26, 85, 0.35);
+  --rule-soft: rgba(27, 26, 85, 0.16);
 
   /* ---- type ---- */
-  --cond: 'Anton', 'Arial Narrow', Haettenschweiler, sans-serif;
-  --display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --brico: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cond: var(--brico);
+  --display: var(--brico);
+  --sans: var(--brico);
+  --mono: var(--brico);
 
-  --mono-xs: 11px;
-  --mono-sm: 12.5px;
-  --mono-md: 14px;
+  --mono-xs: 13px;
+  --mono-sm: 14px;
+  --mono-md: 17px;
 
-  /* ---- rhythm ----
-     One gutter and one measure for every section, so every left edge on
-     the page lines up with every other one. */
+  /* ---- sticker parts ---- */
+  --outline: 3px solid var(--ink);
+  --die: 0 0 0 3px var(--ink);
+  --drop: 8px 8px 0 var(--ink);
+
+  /* ---- rhythm ---- */
   --gutter: clamp(18px, 4vw, 56px);
   --maxw: 1320px;
-  --step: clamp(56px, 8vw, 120px);
+  --step: clamp(64px, 9vw, 128px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   color-scheme: light;
-}
-
-@media (max-width: 700px) {
-  :root {
-    --mono-xs: 12px;
-    --mono-sm: 13px;
-  }
 }
 
 *,
@@ -120,12 +71,15 @@ body {
 }
 
 body {
-  font-family: var(--mono);
+  font-family: var(--brico);
   font-size: var(--mono-md);
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  /* the dotted cutting mat under everything */
+  background-image: radial-gradient(rgba(27, 26, 85, 0.13) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
 }
 
 /* Lenis owns the scroll unless reduced motion is on */
@@ -179,20 +133,12 @@ video {
   max-width: 100%;
 }
 
-/* drawn edges only — nothing rounded, nothing floating */
-* {
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
 ::selection {
-  background: var(--ink);
+  background: var(--pink);
   color: var(--paper);
 }
 
-/* ---------- shared layout ----------
-   Every section uses .shell, so all of them share one left edge and one
-   right edge at every width. */
+/* ---------- shared layout ---------- */
 
 .shell {
   width: 100%;
@@ -201,47 +147,53 @@ video {
   padding-inline: var(--gutter);
 }
 
-/* a section head: chapter mark on the left, title under it */
+/* a small pill that says which part of the page you are on */
 .chapter {
-  display: block;
-  font-family: var(--mono);
-  font-size: var(--mono-xs);
+  display: inline-block;
+  font-family: var(--brico);
+  font-size: var(--mono-sm);
   font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .title {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(34px, 6vw, 72px);
-  line-height: 1;
-  letter-spacing: -0.015em;
+  font-family: var(--brico);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 78;
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .prose {
-  font-family: var(--sans);
-  font-size: clamp(15px, 1.2vw, 17px);
-  line-height: 1.65;
+  font-family: var(--brico);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.55;
   color: var(--fg-mid);
-  max-width: 62ch;
+  max-width: 60ch;
 }
 
 .rule {
   width: 100%;
-  height: 1px;
-  background: var(--rule);
+  height: 3px;
+  background: var(--ink);
 }
 
-/* line mask used by the staggered text reveals: the wrapper clips,
-   only the inner element moves */
+/* a die-cut sticker: white border, ink outline, hard shadow */
+.sticker {
+  border: 5px solid var(--paper);
+  box-shadow: var(--die), 6px 8px 0 3px rgba(27, 26, 85, 0.25);
+}
+
+/* line mask used by the staggered text reveals */
 .line-mask {
   display: block;
   overflow: hidden;
-  /* descenders get clipped by an exact-height mask, so the mask is a
-     touch taller than the line and the gap is taken back below */
   padding-bottom: 0.1em;
   margin-bottom: -0.1em;
 }
@@ -260,10 +212,8 @@ video {
   background: var(--ink);
   color: var(--paper);
   padding: 10px 16px;
-  font-family: var(--mono);
-  font-size: var(--mono-sm);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  border-radius: 999px;
+  font-weight: 700;
   transition: top 0.18s var(--ease);
 }
 .skip-link:focus-visible {
@@ -271,8 +221,9 @@ video {
 }
 
 :where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 
 .sr-only {

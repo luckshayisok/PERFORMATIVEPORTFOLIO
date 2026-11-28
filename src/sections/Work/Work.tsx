@@ -1,24 +1,22 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters, work } from '../../data/site';
-import { Plate } from '../../components/Plate/Plate';
 import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './Work.module.css';
 
-/* the card is one of three columns, then two, then the full measure */
-const SHOT_SIZES = '(max-width: 620px) 92vw, (max-width: 1040px) 46vw, 31vw';
+/* a sheet is roughly half the measure, the full measure on small screens */
+const SHOT_SIZES = '(max-width: 820px) 92vw, 50vw';
+
+/* each sheet takes the next colour, so neighbours never match */
+const TONES = ['paper', 'pink', 'mint', 'butter'] as const;
 
 /**
- * Plate 01 — the work.
+ * The work, as a pile of sticker sheets.
  *
- * Each card carries a real screenshot of the running project and its own
- * links. Where a project has no public build to photograph — a React
- * Native app, a script that lives in WhatsApp — the card falls back to a
- * plate plotted from that project's own numbers.
- *
- * The card's own link is stretched over the whole card; the live and
- * source links sit above it, so they stay separately clickable without
- * ever nesting one anchor inside another.
+ * Sheets alternate wide and narrow so the grid reads as a pile rather than
+ * a row of identical cards. The project name is the link to its detail
+ * page and is stretched over the whole sheet; the live and source buttons
+ * sit above that link so each stays separately clickable.
  */
 export function Work({ reduced }: { reduced: boolean }) {
   const scope = useRef<HTMLElement>(null);
@@ -26,12 +24,13 @@ export function Work({ reduced }: { reduced: boolean }) {
   useGSAP(
     () => {
       if (reduced) return;
-      gsap.from(`.${styles.card}`, {
-        y: 26,
+      gsap.from(`.${styles.sheet}`, {
+        y: 40,
         opacity: 0,
-        duration: 0.7,
-        ease: 'power2.out',
-        stagger: { each: 0.06, grid: 'auto', from: 'start' },
+        duration: 0.6,
+        ease: 'back.out(1.6)',
+        stagger: 0.08,
+        clearProps: 'transform,opacity',
         scrollTrigger: { trigger: scope.current, start: 'top 72%', once: true },
       });
     },
@@ -39,39 +38,34 @@ export function Work({ reduced }: { reduced: boolean }) {
   );
 
   return (
-    <section
-      id="work"
-      ref={scope}
-      className={styles.section}
-      aria-labelledby="work-title"
-    >
+    <section id="work" ref={scope} className={styles.section} aria-labelledby="work-title">
       <div className="shell">
         <header className={styles.head}>
-          <span className="chapter">
-            {chapters.work.no} / {chapters.work.title}
-          </span>
+          <span className="chapter">{chapters.work.no}</span>
           <h2 id="work-title" className="title">
-            Things I have
-            <br />
-            actually built.
+            {chapters.work.title}
           </h2>
           <p className={styles.note}>
-            Live where there is something to visit, source where the code is
-            mine to publish.
+            Things I've built outside work. Live where there's something to visit, source where the code is mine to share.
           </p>
         </header>
 
         <ul className={styles.grid}>
-          {work.map((item) => (
-            <li key={item.slug} className={styles.card}>
-              <div className={styles.frame}>
-                {item.shot ? (
+          {work.map((item, i) => (
+            <li
+              key={item.slug}
+              className={`${styles.sheet} ${styles[TONES[i % TONES.length]]} ${
+                i % 4 === 0 || i % 4 === 3 ? styles.wide : styles.narrow
+              }`}
+            >
+              <span className={styles.badge} aria-hidden="true">
+                {item.emoji}
+              </span>
+
+              {item.shot && (
+                <div className={styles.frame}>
                   <picture>
-                    <source
-                      srcSet={item.shot.webpSet}
-                      sizes={SHOT_SIZES}
-                      type="image/webp"
-                    />
+                    <source srcSet={item.shot.webpSet} sizes={SHOT_SIZES} type="image/webp" />
                     <img
                       className={styles.shot}
                       src={item.shot.src}
@@ -84,26 +78,8 @@ export function Work({ reduced }: { reduced: boolean }) {
                       decoding="async"
                     />
                   </picture>
-                ) : (
-                  <Plate
-                    kind={item.plate}
-                    plotKey={item.slug}
-                    facts={{
-                      commits: item.commits,
-                      tools: item.stack.length,
-                      notes: item.highlights.length,
-                    }}
-                    reduced={reduced}
-                    caption={false}
-                  />
-                )}
-              </div>
-
-              <span className={styles.meta}>
-                <span>{item.code}</span>
-                <span>{item.label === 'CLIENT' ? 'Client' : 'Personal'}</span>
-                <span>{item.year}</span>
-              </span>
+                </div>
+              )}
 
               <h3 className={styles.name}>
                 <Link className={styles.nameLink} to={`/work/${item.slug}`}>
@@ -112,6 +88,7 @@ export function Work({ reduced }: { reduced: boolean }) {
               </h3>
 
               <p className={styles.tagline}>{item.tagline}</p>
+              {!item.shot && <p className={styles.summary}>{item.summary[0]}</p>}
 
               <span className={styles.tags}>
                 {item.tags.slice(0, 4).map((t) => (
@@ -121,32 +98,23 @@ export function Work({ reduced }: { reduced: boolean }) {
                 ))}
               </span>
 
-              {(item.demo || item.repo) && (
-                <span className={styles.links}>
-                  {item.demo && (
-                    <a
-                      className={styles.linkBtn}
-                      href={item.demo}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      Live <span aria-hidden="true">&#8599;</span>
-                      <span className="sr-only">— {item.name}</span>
-                    </a>
-                  )}
-                  {item.repo && (
-                    <a
-                      className={styles.linkBtn}
-                      href={item.repo}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      Source <span aria-hidden="true">&#8599;</span>
-                      <span className="sr-only">— {item.name}</span>
-                    </a>
-                  )}
+              <span className={styles.links}>
+                <span className={styles.more} aria-hidden="true">
+                  Read more
                 </span>
-              )}
+                {item.demo && (
+                  <a className={styles.linkBtn} href={item.demo} target="_blank" rel="noreferrer noopener">
+                    Live site
+                    <span className="sr-only"> for {item.name}</span>
+                  </a>
+                )}
+                {item.repo && (
+                  <a className={styles.linkBtn} href={item.repo} target="_blank" rel="noreferrer noopener">
+                    Code
+                    <span className="sr-only"> for {item.name}</span>
+                  </a>
+                )}
+              </span>
             </li>
           ))}
         </ul>

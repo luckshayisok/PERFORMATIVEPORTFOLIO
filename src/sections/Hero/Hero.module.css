@@ -1,140 +1,204 @@
 /* ============================================================
-   THE HERO
-   The name set as a poster, with the machines leaning on it. The
-   drawing and the letters live in ONE svg coordinate space, so they
-   can never drift apart at any width — the whole stage scales as a
-   single object.
+   HERO — the name, with stickers slapped over it
    ============================================================ */
 
-.section {
+.hero {
   position: relative;
   min-height: 100svh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(18px, 3vw, 34px);
-  padding-block: clamp(84px, 11vh, 132px) clamp(32px, 5vh, 56px);
+  align-items: center;
+  padding-block: 110px 64px;
+  overflow: hidden;
 }
 
-/* The stage keeps the drawing's 1200 × 761 proportion and is never
-   taller than the screen it has to fit into, so the whole hero — name,
-   line and buttons — lands on one screen without scrolling. */
-.stage {
-  width: min(100% - var(--gutter) * 2, calc((100svh - 330px) * 1.456), var(--maxw));
-  margin-inline: auto;
-}
-
-.stage {
+.inner {
   position: relative;
-}
-
-.svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-/* The rendered machine is laid over the drawing in the stage's own
-   coordinates (see CRT_BOX in Hero.tsx), above the letters, exactly where
-   the drawn one used to stand. It is a picture, not a control. */
-.machine {
-  position: absolute;
   z-index: 2;
   pointer-events: none;
 }
-
-.machine canvas {
-  background: transparent;
-  border: 0;
+.inner a,
+.inner button {
+  pointer-events: auto;
 }
 
-/* the two lines of the wordmark; each one is clipped by its own band so
-   it can rise into place from underneath */
-.word {
-  will-change: transform;
+.name {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 75;
+  font-size: clamp(88px, 23vw, 340px);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 10px 10px 0 var(--pink);
+  user-select: none;
 }
 
-.wipe {
-  will-change: auto;
-}
-
-/* ---------- under the drawing ---------- */
-
-.below {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(14px, 2vw, 22px);
-  text-align: center;
-}
-
-.tagline {
-  font-family: var(--display);
-  font-size: clamp(22px, 3.4vw, 40px);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  max-width: 24ch;
-  text-wrap: balance;
+.intro {
+  max-width: 40ch;
+  margin-top: 26px;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  gap: 14px;
+  margin-top: 28px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: var(--mono-sm);
-  letter-spacing: 0.04em;
-  padding: 12px 20px;
-  border: 1.5px solid var(--ink);
-  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+.primary,
+.secondary {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: var(--outline);
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
 }
-
-.btn:hover {
-  background: var(--ink);
+.primary {
+  background: var(--pink);
   color: var(--paper);
 }
-
-.solid {
-  background: var(--ink);
-  color: var(--paper);
+.secondary {
+  background: var(--paper);
+  color: var(--ink);
+}
+.primary:hover,
+.secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.primary:active,
+.secondary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-.solid:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--paper);
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: var(--mono-xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.hint {
+  margin-top: 18px;
+  font-size: 15px;
   color: var(--fg-dim);
 }
 
-/* On a phone the stage is the limiting dimension, not the viewport
-   height, so the cap is dropped and the drawing simply fits the width. */
+/* ---------- the stickers ---------- */
+
+.board {
+  position: absolute;
+  inset: 90px 0 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sticker {
+  --rot: 0deg;
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.15;
+  border: 5px solid var(--paper);
+  box-shadow: var(--die), 6px 8px 0 3px rgba(27, 26, 85, 0.25);
+  /* individual properties, so GSAP's slap-down scale composes with the tilt */
+  rotate: var(--rot);
+  transition: rotate 0.25s var(--pop), scale 0.18s var(--pop), box-shadow 0.18s var(--ease);
+}
+
+.sticker:hover {
+  scale: 1.04;
+}
+
+.sticker[data-grab] {
+  cursor: grabbing;
+  rotate: 0deg;
+  scale: 1.1;
+  box-shadow: var(--die), 14px 18px 0 3px rgba(27, 26, 85, 0.25);
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 11px 20px;
+}
+.circle {
+  border-radius: 50%;
+  width: 138px;
+  height: 138px;
+  padding: 16px;
+  font-size: 15px;
+}
+.tag {
+  border-radius: 14px;
+  padding: 12px 18px;
+}
+.big {
+  font-size: 58px;
+}
+
+.butter {
+  background: var(--butter);
+  color: var(--ink);
+}
+.pink {
+  background: var(--pink);
+  color: var(--paper);
+}
+.mint {
+  background: var(--mint);
+  color: var(--ink);
+}
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+.ink {
+  background: var(--ink);
+  color: var(--butter);
+}
+
 @media (max-width: 760px) {
-  .section {
-    min-height: 0;
-    padding-block: clamp(76px, 14vh, 110px) clamp(28px, 6vh, 48px);
+  .hero {
+    align-items: flex-end;
+    padding-top: 340px;
   }
-  .stage {
-    width: 100%;
-    padding-inline: var(--gutter);
+  .name {
+    -webkit-text-stroke: 3px var(--ink);
+    text-shadow: 6px 6px 0 var(--pink);
+  }
+  /* a shorter board, so even the lowest sticker clears the name */
+  .board {
+    inset: 70px 0 auto;
+    height: 210px;
+  }
+  /* the board is narrow, so the stickers are kept inside its edges */
+  .sticker {
+    max-width: 62vw;
+    translate: -12% 0;
+  }
+  .sticker {
+    font-size: 14px;
+  }
+  .pill,
+  .tag {
+    padding: 8px 14px;
+  }
+  .circle {
+    width: 104px;
+    height: 104px;
+    font-size: 12.5px;
+    padding: 10px;
+  }
+  .big {
+    font-size: 42px;
   }
 }

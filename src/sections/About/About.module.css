@@ -1,82 +1,79 @@
 /* ============================================================
-   PLATE 03 — AFTER HOURS
-   Prose on the left, the plate and its annotations on the right.
+   ABOUT — prose beside a slap of stickers
    ============================================================ */
 
 .section {
   padding-block: var(--step);
 }
 
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-bottom: clamp(32px, 4vw, 52px);
-}
-
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(28px, 4vw, 64px);
-  align-items: start;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
 }
 
 .body {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 18px;
+  justify-items: start;
 }
 
-.tail {
-  padding-top: 18px;
-  border-top: 1px solid var(--rule-soft);
-  color: var(--fg-dim);
+.lead {
+  font-size: clamp(21px, 2.3vw, 30px);
+  font-weight: 500;
+  line-height: 1.35;
+  max-width: 32ch;
 }
 
 .aside {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  position: relative;
+  background: var(--pink);
+  color: var(--paper);
+  border: var(--outline);
+  border-radius: 6px 32px;
+  box-shadow: var(--drop);
+  padding: 28px;
+  rotate: 1.2deg;
+}
+
+.asideTitle {
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 18px;
 }
 
 .tags {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-/* each annotation sits on its own hairline, so the column reads as a
-   list of findings rather than a paragraph */
 .tag {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding-block: 9px;
-  border-top: 1px solid var(--rule-soft);
-  font-family: var(--mono);
-  font-size: var(--mono-sm);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-mid);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 4px solid var(--paper);
+  box-shadow: var(--die);
+}
+.tag:nth-child(3n + 1) {
+  background: var(--butter);
+  rotate: -3deg;
+}
+.tag:nth-child(3n + 2) {
+  rotate: 2deg;
+}
+.tag:nth-child(4n) {
+  background: var(--mint);
+  rotate: -1deg;
 }
 
-.tag::before {
-  content: '';
-  flex: none;
-  width: 16px;
-  height: 1px;
-  background: var(--accent);
-  transform: translateY(-0.3em);
-}
-
-.tag:last-child {
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-@media (max-width: 900px) {
+@media (max-width: 860px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .aside {
-    max-width: 460px;
+    grid-template-columns: 1fr;
   }
 }

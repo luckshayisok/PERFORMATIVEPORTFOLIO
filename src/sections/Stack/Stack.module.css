@@ -1,122 +1,75 @@
 /* ============================================================
-   PLATE 02 — THE TOOLKIT
-   The drawing on the left is the whole stack at once; the list on the
-   right is its key. Both columns start on the same line.
+   TOOLKIT — patches stitched onto a white board
    ============================================================ */
 
 .section {
   padding-block: var(--step);
-  background: var(--paper-2);
-  border-block: 1px solid var(--rule-soft);
 }
 
 .head {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-bottom: clamp(32px, 4vw, 52px);
-}
-
-.grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 4vw, 64px);
-  align-items: start;
-}
-
-.aside {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  position: sticky;
-  top: calc(var(--step) / 2);
-}
-
-/* the plate's sheet is the page ground here, since the section itself
-   is the darker stock */
-.aside :global(svg) {
-  background: var(--paper);
-}
-
-.legend {
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--fg-dim);
-  max-width: 40ch;
+  gap: 16px;
+  justify-items: start;
+  margin-bottom: 44px;
 }
 
 .rows {
-  display: flex;
-  flex-direction: column;
+  background: var(--paper);
+  border: var(--outline);
+  border-radius: 28px;
+  box-shadow: var(--drop);
+  padding: clamp(10px, 2vw, 20px) clamp(18px, 3vw, 36px);
 }
 
 .row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-block: clamp(16px, 1.8vw, 24px);
-  border-top: 1px solid var(--rule-soft);
+  display: grid;
+  grid-template-columns: minmax(180px, 0.32fr) 1fr;
+  gap: 18px 32px;
+  align-items: start;
+  padding-block: 22px;
+  border-bottom: 2.5px dashed var(--rule);
 }
-
 .row:last-child {
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-.rowHead {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-}
-
-.code {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: var(--mono-xs);
-  letter-spacing: 0.18em;
-  color: var(--accent);
+  border-bottom: 0;
 }
 
 .rowTitle {
-  font-family: var(--display);
-  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 85;
+  font-size: clamp(22px, 2.2vw, 28px);
   line-height: 1.1;
-}
-
-.flow {
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: var(--mono-xs);
-  letter-spacing: 0.16em;
-  color: var(--fg-dim);
+  padding-top: 4px;
 }
 
 .tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 10px;
 }
 
 .tool {
-  font-family: var(--mono);
-  font-size: var(--mono-sm);
-  color: var(--fg-mid);
-  border: 1px solid var(--rule-soft);
-  padding: 4px 9px;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 7px 15px;
+  border: var(--outline);
+  border-radius: 12px;
   background: var(--paper);
 }
+.tool:nth-child(3n + 1) {
+  background: var(--butter);
+  rotate: -2deg;
+}
+.tool:nth-child(4n + 2) {
+  background: var(--mint);
+  rotate: 1.5deg;
+}
+.tool:nth-child(5n) {
+  background: var(--sky);
+  rotate: -1deg;
+}
 
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .aside {
-    position: static;
-    max-width: 420px;
-  }
-  .flow {
-    margin-left: 0;
-    width: 100%;
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: 1fr;
   }
 }

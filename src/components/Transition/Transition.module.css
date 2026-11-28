@@ -13,3 +13,8 @@
   transform: scaleY(0);
   will-change: transform;
 }
+
+/* the wipe comes down as stripes of sticker colour */
+.panel:nth-child(4n + 1) { background: var(--pink); }
+.panel:nth-child(4n + 2) { background: var(--butter); }
+.panel:nth-child(4n + 3) { background: var(--mint); }

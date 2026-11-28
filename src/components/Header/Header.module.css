@@ -1,25 +1,16 @@
 /* ============================================================
-   HEADER
-   The hero is a poster and takes no chrome, so on the home route the
-   bar only appears once the hero has been scrolled past. Everywhere
-   else it is there from the start.
+   HEADER — a row of pill stickers
+   Transparent over the hero; once the page scrolls the bar picks
+   up a periwinkle backing and an ink rule so it reads over content.
    ============================================================ */
 
-/* two 1px probes parked in the document; ScrollTrigger watches them
-   instead of a scroll listener */
-.probeTop,
-.probeCover {
+.probeTop {
   position: absolute;
   left: 0;
+  top: 8px;
   width: 1px;
   height: 1px;
   pointer-events: none;
-}
-.probeTop {
-  top: 8px;
-}
-.probeCover {
-  top: 88svh;
 }
 
 .header {
@@ -30,21 +21,14 @@
   z-index: 100;
   padding-block: 14px;
   background: transparent;
-  transition: background 0.3s var(--ease), border-color 0.3s var(--ease),
-    opacity 0.3s var(--ease), transform 0.3s var(--ease);
-  border-bottom: 1px solid transparent;
+  border-bottom: 3px solid transparent;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .isScrolled {
-  background: rgba(250, 248, 244, 0.92);
+  background: rgba(185, 198, 255, 0.92);
   backdrop-filter: blur(8px);
-  border-bottom-color: var(--rule-soft);
-}
-
-.isHidden {
-  opacity: 0;
-  transform: translateY(-100%);
-  pointer-events: none;
+  border-bottom-color: var(--ink);
 }
 
 .bar {
@@ -58,29 +42,23 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-}
-
-.logoMark {
-  width: 22px;
-  height: 22px;
-  color: var(--ink);
-  flex: none;
 }
 
 .logoText {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: var(--mono-sm);
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 80;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  padding: 2px 14px 4px;
+  border-radius: 12px;
+  background: var(--butter);
+  border: var(--outline);
+  box-shadow: 3px 3px 0 var(--ink);
+  rotate: -3deg;
+  transition: rotate 0.2s var(--pop);
 }
-
-.logoId {
-  color: var(--fg-dim);
-  font-weight: 400;
+.logo:hover .logoText {
+  rotate: 3deg;
 }
 
 /* ---------- nav ---------- */
@@ -89,44 +67,44 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.4vw, 34px);
+  gap: 10px;
 }
 
 .navList {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2vw, 28px);
+  gap: 8px;
 }
 
 .navLink,
 .cta {
   display: inline-block;
-  font-family: var(--mono);
-  font-size: var(--mono-sm);
-  letter-spacing: 0.04em;
-  color: var(--fg-mid);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  transition: background 0.15s var(--ease);
 }
 
 .navLink:hover,
 .navLink:focus-visible {
-  color: var(--ink);
+  background: var(--butter);
 }
 
 .cta {
-  font-weight: 700;
+  background: var(--pink);
   color: var(--paper);
-  background: var(--ink);
-  padding: 9px 15px;
-  transition: background 0.2s var(--ease);
+  box-shadow: 3px 3px 0 var(--ink);
 }
-
 .cta:hover,
 .cta:focus-visible {
-  background: var(--accent);
+  background: var(--ink);
 }
 
-/* the label is printed twice and the pair slides up on hover, so the
-   word is replaced by itself rather than fading */
+/* the label is printed twice and the pair slides up on hover */
 .stack {
   display: block;
   overflow: hidden;
@@ -156,10 +134,13 @@
 .burger {
   display: none;
   margin-left: auto;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: var(--mono-sm);
-  letter-spacing: 0.14em;
+  font-weight: 800;
+  font-size: 16px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: var(--outline);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .overlay {
@@ -171,7 +152,7 @@
   justify-content: center;
   gap: 28px;
   padding: 96px var(--gutter) 48px;
-  background: var(--paper);
+  background: var(--sky);
   opacity: 0;
   transition: opacity 0.25s var(--ease);
 }
@@ -183,35 +164,41 @@
 .overlayList {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .overlayLink {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
   gap: 14px;
-  padding-block: 14px;
-  border-top: 1px solid var(--rule-soft);
-  font-family: var(--display);
-  font-size: clamp(32px, 11vw, 56px);
+  padding: 8px 22px 10px;
+  border-radius: 999px;
+  border: var(--outline);
+  background: var(--paper);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 80;
+  font-size: clamp(32px, 10vw, 52px);
   line-height: 1;
 }
-
-.overlayList li:last-child .overlayLink {
-  border-bottom: 1px solid var(--rule-soft);
+.overlayList li:nth-child(odd) .overlayLink {
+  rotate: -2deg;
+  background: var(--butter);
+}
+.overlayList li:nth-child(even) .overlayLink {
+  rotate: 1.5deg;
 }
 
+/* the links are a menu, not a sequence, so the numbers stay hidden */
 .overlayIndex {
-  font-family: var(--mono);
-  font-size: var(--mono-xs);
-  letter-spacing: 0.2em;
-  color: var(--accent);
+  display: none;
 }
 
 .overlayMail {
-  font-family: var(--mono);
-  font-size: var(--mono-sm);
-  letter-spacing: 0.08em;
-  color: var(--fg-dim);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--fg-mid);
   word-break: break-all;
 }
 

@@ -26,28 +26,33 @@ export const profile = {
 } as const;
 
 /* ---- the hero ----
-   The name is set inside the drawing's own coordinate space (see
-   sections/Hero), so only the copy and the floating marks live here.
-   `text` is injected into SVG markup, so it is pre-escaped. */
+   The stickers scattered over the name. Each one is draggable; `x` and `y`
+   are where it starts, as a percentage of the hero, and `rot` its tilt.
+   `shape` picks the die-cut; `tone` picks the sticker colour. */
+export type StickerTone = 'butter' | 'pink' | 'mint' | 'paper' | 'ink';
+export type StickerShape = 'pill' | 'circle' | 'tag';
+
 export const hero = {
   role: 'Software engineer',
   tagline: 'I build the parts users never see.',
-  marks: [
-    { text: '{ }', x: 104, y: 40, size: 30, rot: -12 },
-    { text: '0x1', x: 972, y: -8, size: 22, rot: 9 },
-    { text: '&gt;_', x: 352, y: 678, size: 24, rot: -5 },
-    { text: 'exit 3010', x: 676, y: 622, size: 17, rot: -2 },
-  ],
+  intro:
+    'Software engineer in Delhi. I build IT automation and conversational AI: Python endpoint scripts, Rasa bots, Django APIs and Electron apps.',
+  stickers: [
+    { text: 'IT automation', shape: 'pill', tone: 'butter', x: 50, y: 6, rot: -8 },
+    { text: 'exit 3010 is a success, actually', shape: 'circle', tone: 'pink', x: 70, y: 40, rot: 6 },
+    { text: 'Rasa bots that get it', shape: 'tag', tone: 'mint', x: 4, y: 80, rot: -4 },
+    { text: '😎', shape: 'circle', tone: 'butter', x: 82, y: 8, rot: 12, big: true },
+    { text: 'runs in SYSTEM context', shape: 'pill', tone: 'ink', x: 44, y: 76, rot: 3 },
+    { text: 'runs on chai', shape: 'tag', tone: 'mint', x: 28, y: 4, rot: 9 },
+  ] as { text: string; shape: StickerShape; tone: StickerTone; x: number; y: number; rot: number; big?: boolean }[],
 } as const;
 
-/* ---- chapter titles ----
-   The site reads as a story: at work, the toolkit, after hours, sign off.
-   Each section prints its chapter in the same place its code used to sit. */
+/* ---- section names ---- */
 export const chapters = {
-  work: { no: 'Plate 01', title: 'The work' },
-  stack: { no: 'Plate 02', title: 'The toolkit' },
-  about: { no: 'Plate 03', title: 'After hours' },
-  contact: { no: 'Plate 04', title: 'Off the clock' },
+  work: { no: 'Work', title: 'Stuff I made' },
+  stack: { no: 'Toolkit', title: 'What I build with' },
+  about: { no: 'About', title: 'Hi, I’m Lakshya' },
+  contact: { no: 'Contact', title: 'Let’s build something' },
 } as const;
 
 /* ---- the about plate ----
@@ -107,6 +112,8 @@ export type WorkItem = {
       the one number that cannot be counted from this file: commits in its
       public repository, read from the GitHub API on 2026-10-03. */
   plate: PlateKind;
+  /** the emoji printed on the project's corner sticker */
+  emoji: string;
   commits?: number;
 };
 
@@ -115,6 +122,7 @@ export const work: WorkItem[] = [
     code: 'VRT',
     id: 'VRT 06-25-04',
     slug: 'veritas-rag',
+    emoji: '🔎',
     label: 'PERSONAL',
     name: 'Veritas-RAG',
     tagline: 'Semantic search over a company’s own documents.',
@@ -145,6 +153,7 @@ export const work: WorkItem[] = [
     code: 'PRP',
     id: 'PRP 09-26-05',
     slug: 'prepify',
+    emoji: '🎤',
     label: 'PERSONAL',
     name: 'Prepify',
     tagline: 'An AI interview coach that talks back.',
@@ -178,6 +187,7 @@ export const work: WorkItem[] = [
     code: 'MED',
     id: 'MED 09-26-06',
     slug: 'medassist',
+    emoji: '💊',
     label: 'PERSONAL',
     name: 'MedAssist',
     tagline: 'Medication adherence for older adults.',
@@ -202,6 +212,7 @@ export const work: WorkItem[] = [
     code: 'GNX',
     id: 'GNX 04-26-07',
     slug: 'geonix',
+    emoji: '📍',
     label: 'PERSONAL',
     name: 'Geonix',
     tagline: 'Attendance and geofencing for a workforce.',
@@ -235,6 +246,7 @@ export const work: WorkItem[] = [
     code: 'JOB',
     id: 'JOB 07-26-08',
     slug: 'job-monitor',
+    emoji: '📨',
     label: 'PERSONAL',
     name: 'Job Monitor',
     tagline: 'Watches Naukri, then applies from WhatsApp.',
@@ -259,6 +271,7 @@ export const work: WorkItem[] = [
     code: 'KZN',
     id: 'KZN 08-26-09',
     slug: 'kaizen',
+    emoji: '🔥',
     label: 'PERSONAL',
     name: 'Kaizen',
     tagline: 'A daily productivity tracker.',

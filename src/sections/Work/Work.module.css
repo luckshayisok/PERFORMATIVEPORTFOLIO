@@ -1,7 +1,5 @@
 /* ============================================================
-   PLATE 01 — THE WORK
-   A plain grid. Every card is the same shape, every image sits in
-   the same 4:3 frame, and all of them share the page's edges.
+   WORK — a pile of sticker sheets
    ============================================================ */
 
 .section {
@@ -9,170 +7,204 @@
 }
 
 .head {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-bottom: clamp(32px, 4vw, 52px);
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  margin-bottom: 48px;
 }
 
 .note {
-  font-family: var(--sans);
-  font-size: clamp(14px, 1.1vw, 16px);
-  line-height: 1.6;
-  color: var(--fg-dim);
-  max-width: 54ch;
+  max-width: 52ch;
+  font-size: 18px;
+  color: var(--fg-mid);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(30px, 3.4vw, 50px) clamp(20px, 2.4vw, 36px);
+  grid-template-columns: repeat(12, 1fr);
+  gap: 36px 30px;
+  /* sheets keep their own height, like stickers of different sizes */
+  align-items: start;
 }
 
-/* the card is the positioning context for the stretched title link */
-.card {
+.sheet {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-width: 0;
+  padding: 22px 22px 24px;
+  border: var(--outline);
+  box-shadow: var(--drop);
+  transition: transform 0.2s var(--pop), box-shadow 0.2s var(--ease);
 }
 
-/* one frame for every card, whether it holds a photograph or a plate,
-   so the grid keeps a single baseline across the row */
+.sheet:hover {
+  transform: translate(-3px, -3px) rotate(0deg) !important;
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+/* widths alternate and every sheet gets its own corner shape and tilt */
+.wide {
+  grid-column: span 7;
+}
+.narrow {
+  grid-column: span 5;
+}
+.sheet:nth-child(4n + 1) {
+  border-radius: 28px 28px 28px 6px;
+  transform: rotate(-0.8deg);
+}
+.sheet:nth-child(4n + 2) {
+  border-radius: 6px 28px;
+  transform: rotate(1deg);
+}
+.sheet:nth-child(4n + 3) {
+  border-radius: 28px 6px;
+  transform: rotate(0.6deg);
+}
+.sheet:nth-child(4n + 4) {
+  border-radius: 18px;
+  transform: rotate(-0.5deg);
+}
+
+.paper {
+  background: var(--paper);
+}
+.pink {
+  background: var(--pink);
+  color: var(--paper);
+}
+.mint {
+  background: var(--mint);
+}
+.butter {
+  background: var(--butter);
+}
+
+.badge {
+  position: absolute;
+  right: -16px;
+  top: -20px;
+  z-index: 2;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 4px solid var(--paper);
+  box-shadow: var(--die);
+  rotate: 10deg;
+}
+.paper .badge {
+  background: var(--butter);
+}
+
 .frame {
-  position: relative;
-  aspect-ratio: 4 / 3;
+  border: var(--outline);
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--paper-2);
-  border: 1px solid var(--rule-soft);
-  margin-bottom: 4px;
-}
-
-.frame picture {
-  display: block;
-  height: 100%;
+  background: var(--paper);
+  margin-bottom: 8px;
 }
 
 .shot {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: top center;
-  transition: transform 0.5s var(--ease);
-}
-
-.frame > div {
-  height: 100%;
-}
-
-.frame :global(svg) {
-  height: 100%;
-  border: 0;
-  aspect-ratio: auto;
-}
-
-.card:hover .shot {
-  transform: scale(1.02);
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  font-family: var(--mono);
-  font-size: var(--mono-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
 }
 
 .name {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(22px, 2.3vw, 30px);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 85;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-/* the whole card opens the detail page; the two buttons below sit on
-   top of this overlay so they stay separately clickable */
+/* the name's link covers the whole sheet */
 .nameLink::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-}
-
-.nameLink:hover,
-.nameLink:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
+  border-radius: inherit;
 }
 
 .tagline {
-  font-family: var(--sans);
-  font-size: 14.5px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 34ch;
+}
+
+.summary {
+  max-width: 56ch;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--fg-mid);
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-top: 10px;
+  margin-top: 6px;
 }
 
 .tag {
-  font-family: var(--mono);
-  font-size: var(--mono-xs);
-  letter-spacing: 0.06em;
-  color: var(--fg-dim);
-  border: 1px solid var(--rule-soft);
-  padding: 3px 7px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
 }
 
 .links {
-  position: relative;
-  z-index: 2;
-  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 4px;
-}
-
-.linkBtn {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--mono);
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.more {
   font-weight: 700;
-  font-size: var(--mono-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 7px 12px;
-  border: 1.5px solid var(--ink);
-  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  margin-right: auto;
 }
 
-.linkBtn:hover,
-.linkBtn:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
+/* above the stretched name link, so they stay clickable on their own */
+.linkBtn {
+  position: relative;
+  z-index: 2;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: var(--outline);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.linkBtn:hover {
+  background: var(--butter);
+}
+.linkBtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
-@media (max-width: 1040px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 820px) {
+  .wide,
+  .narrow {
+    grid-column: 1 / -1;
   }
-}
-
-@media (max-width: 620px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
+  .badge {
+    right: -8px;
   }
 }

@@ -4,7 +4,6 @@ import { work } from '../data/site';
 import { gsap, useGSAP, ScrollTrigger } from '../lib/gsap';
 import { RevealText } from '../components/RevealText';
 import { usePageTransition } from '../components/Transition/Transition';
-import { Plate } from '../components/Plate/Plate';
 import { NotFound } from './NotFound';
 import styles from './WorkDetail.module.css';
 
@@ -75,12 +74,16 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
             go('/#work');
           }}
         >
-          <span aria-hidden="true">←</span> Back to index
+          <span aria-hidden="true">←</span> All projects
         </a>
 
         <div className={styles.head}>
-          <span className={styles.code}>{item.code}</span>
-          <span className={styles.id}>{item.id}</span>
+          <span className={styles.code} aria-hidden="true">
+            {item.emoji}
+          </span>
+          <span className={styles.id}>
+            {item.label === 'CLIENT' ? 'Client project' : 'Personal project'}, {item.year}
+          </span>
         </div>
 
         {/* the same image the index card carries, so the project is
@@ -105,17 +108,9 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
             />
           </picture>
         ) : (
-          <Plate
-            kind={item.plate}
-            plotKey={item.slug}
-            facts={{
-              commits: item.commits,
-              tools: item.stack.length,
-              notes: item.highlights.length,
-            }}
-            reduced={reduced}
-            className={styles.plate}
-          />
+          <div className={styles.plate} aria-hidden="true">
+            <span>{item.emoji}</span>
+          </div>
         )}
 
         <RevealText
@@ -134,7 +129,7 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
         <dl className={styles.meta}>
           <div className={styles.metaCell}>
             <dt>Type</dt>
-            <dd>{item.label}</dd>
+            <dd>{item.label === 'CLIENT' ? 'Client' : 'Personal'}</dd>
           </div>
           <div className={styles.metaCell}>
             <dt>Year</dt>
@@ -143,10 +138,6 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
           <div className={styles.metaCell}>
             <dt>Role</dt>
             <dd>{item.role}</dd>
-          </div>
-          <div className={styles.metaCell}>
-            <dt>Ref</dt>
-            <dd>{item.id}</dd>
           </div>
         </dl>
 
@@ -186,8 +177,7 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
                     rel="noreferrer noopener"
                     data-cursor="hover"
                   >
-                    <span>Live demo</span>
-                    <span aria-hidden="true">↗</span>
+                    <span>Live site</span>
                   </a>
                 )}
                 {item.repo && (
@@ -198,8 +188,7 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
                     rel="noreferrer noopener"
                     data-cursor="hover"
                   >
-                    <span>Source</span>
-                    <span aria-hidden="true">↗</span>
+                    <span>Code</span>
                   </a>
                 )}
               </div>
@@ -215,13 +204,13 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
 
         <section className={styles.hl} aria-labelledby="hl-title">
           <h2 id="hl-title" className={styles.hlTitle}>
-            <span className={styles.hlCode}>HLT</span> What it involved
+What it involved
           </h2>
           <ul>
             {item.highlights.map((h, i) => (
               <li key={i} className={styles.hlRow}>
-                <span className={styles.hlIndex}>
-                  {String(i + 1).padStart(2, '0')}
+                <span className={styles.hlIndex} aria-hidden="true">
+                  ✦
                 </span>
                 <span>{h}</span>
               </li>
@@ -239,7 +228,7 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
               go(`/work/${next.slug}`);
             }}
           >
-            <span className={styles.nextLabel}>Next entry — {next.code}</span>
+            <span className={styles.nextLabel}>Next project</span>
             <span className={styles.nextName}>{next.name}</span>
           </a>
         )}

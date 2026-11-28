@@ -29,16 +29,12 @@ export function Header({ reduced }: { reduced: boolean }) {
 
   const onHome = location.pathname === '/';
 
-  // the cover is a printed page and takes no site chrome, so on the home
-  // route the header only appears once it has been scrolled past
-  const [pastCover, setPastCover] = useState(false);
   const topProbe = useRef<HTMLSpanElement>(null);
-  const coverProbe = useRef<HTMLSpanElement>(null);
 
-  /* Both states come from two 1px probes parked in the document rather than
-     from a scroll listener. ScrollTrigger already owns the scroll position for
-     the whole site and shares Lenis' clock, so reading these off it keeps the
-     header in step with every other scroll-driven thing on the page. */
+  /* Whether the page has scrolled comes from a 1px probe parked in the
+     document rather than from a scroll listener. ScrollTrigger already owns
+     the scroll position and shares Lenis' clock, so reading it off that keeps
+     the header in step with every other scroll-driven thing on the page. */
   useGSAP(() => {
     const watch = (el: HTMLElement | null, set: (v: boolean) => void) => {
       if (!el) return;
@@ -50,10 +46,7 @@ export function Header({ reduced }: { reduced: boolean }) {
       });
     };
     watch(topProbe.current, setScrolled);
-    watch(coverProbe.current, setPastCover);
   }, []);
-
-  const hidden = onHome && !pastCover && !menuOpen;
 
   // lock scroll + trap escape while the mobile overlay is open
   useEffect(() => {
@@ -98,39 +91,20 @@ export function Header({ reduced }: { reduced: boolean }) {
 
   return (
     <>
-      {/* scroll probes — see the IntersectionObserver note above */}
+      {/* scroll probe — see the note above */}
       <span ref={topProbe} className={styles.probeTop} aria-hidden="true" />
-      <span ref={coverProbe} className={styles.probeCover} aria-hidden="true" />
 
       <header
-        className={`${styles.header} ${scrolled ? styles.isScrolled : ''} ${
-          hidden ? styles.isHidden : ''
-        }`}
+        className={`${styles.header} ${scrolled ? styles.isScrolled : ''}`}
         data-scrolled={scrolled}
-        inert={hidden}
       >
         <div className={`${styles.bar} shell`}>
           {/* the mark is decorative; the whole name lives in the sr-only span
               so the accessible name never disagrees with the visible text */}
           <a href="/" className={styles.logo} onClick={handleHome}>
             <span className="sr-only">{`${profile.name} — home`}</span>
-            <svg
-              viewBox="0 0 24 24"
-              className={styles.logoMark}
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M3 20 L12 4 L21 20 M7.5 14 H16.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-            </svg>
             <span className={styles.logoText} aria-hidden="true">
-              <span>LAKSHYA</span>
-              <span className={styles.logoId}>—26</span>
+              lakshya
             </span>
           </a>
 
@@ -171,7 +145,7 @@ export function Header({ reduced }: { reduced: boolean }) {
             <span className="sr-only">
               {menuOpen ? 'Close menu' : 'Open menu'}
             </span>
-            <span aria-hidden="true">{menuOpen ? 'CLOSE' : 'MENU'}</span>
+            <span aria-hidden="true">{menuOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
       </header>
