@@ -29,21 +29,24 @@
   animation: rise 0.28s var(--ease);
 }
 
+/* the top edge: a butter strip of sticker buttons */
 .bar {
   display: flex;
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 12px clamp(12px, 2vw, 18px);
-  border-bottom: 1px solid var(--rule-soft);
+  padding: 14px clamp(14px, 2.4vw, 22px);
+  background: var(--butter);
+  border-bottom: var(--outline);
 }
 
 .title {
-  font-family: var(--mono);
-  font-size: var(--mono-xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
+  font-family: var(--brico);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 80;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.02em;
   min-width: 0;
 }
 
@@ -51,61 +54,67 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .tool {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-family: var(--mono);
+  font-family: var(--brico);
   font-weight: 700;
-  font-size: var(--mono-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 8px 13px;
-  border: 1.5px solid var(--ink);
-  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: var(--outline);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
 }
 
 .tool:hover,
 .tool:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.tool:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .solid {
-  background: var(--ink);
+  background: var(--pink);
   color: var(--paper);
-}
-
-.solid:hover,
-.solid:focus-visible {
-  background: var(--accent);
-  border-color: var(--accent);
 }
 
 .close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid var(--ink);
-  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: var(--outline);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 24px;
+  font-weight: 700;
   line-height: 1;
+  transition: rotate 0.2s var(--pop), background 0.15s var(--ease);
 }
 
 .close:hover,
 .close:focus-visible {
   background: var(--ink);
   color: var(--paper);
+  rotate: 90deg;
 }
 
 .frame {
   flex: 1;
   min-height: 0;
-  background: var(--paper-2);
+  background: var(--sky);
 }
 
 .pdf {

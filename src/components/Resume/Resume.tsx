@@ -76,7 +76,7 @@ export function Resume({ open, onClose }: { open: boolean; onClose: () => void }
       >
         <header className={styles.bar}>
           <span id="resume-title" className={styles.title}>
-            {profile.name} — résumé
+            My résumé
           </span>
 
           <span className={styles.tools}>
@@ -86,14 +86,14 @@ export function Resume({ open, onClose }: { open: boolean; onClose: () => void }
               target="_blank"
               rel="noreferrer noopener"
             >
-              Open in a tab <span aria-hidden="true">&#8599;</span>
+              Open in a new tab
             </a>
             <a
               className={`${styles.tool} ${styles.solid}`}
               href={profile.resume}
               download={profile.resumeName}
             >
-              Download <span aria-hidden="true">&#8595;</span>
+              Download PDF
             </a>
             <button
               ref={closeBtn}
