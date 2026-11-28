@@ -24,7 +24,7 @@ export function TransitionProvider({
   reduced: boolean;
 }) {
   const navigate = useNavigate();
-  const { scrollTo } = useSmoothScroll();
+  const { toTop } = useSmoothScroll();
   const wrap = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
 
@@ -57,8 +57,7 @@ export function TransitionProvider({
         })
         .add(() => {
           navigate(to);
-          scrollTo(0);
-          window.scrollTo(0, 0);
+          toTop();
         })
         .set(panels, { transformOrigin: 'top center' })
         .to(panels, {
@@ -70,7 +69,7 @@ export function TransitionProvider({
         })
         .set(wrap.current, { pointerEvents: 'none' });
     },
-    [navigate, reduced, scrollTo],
+    [navigate, reduced, toTop],
   );
 
   return (

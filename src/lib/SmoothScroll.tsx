@@ -5,6 +5,8 @@ import { gsap, ScrollTrigger } from './gsap';
 
 type Ctx = {
   scrollTo: (target: string | number | HTMLElement, offset?: number) => void;
+  /** jump straight to the top, no smooth animation */
+  toTop: () => void;
   stop: () => void;
   start: () => void;
 };
@@ -13,6 +15,7 @@ const noop = () => {};
 
 const SmoothScrollContext = createContext<Ctx>({
   scrollTo: noop,
+  toTop: noop,
   stop: noop,
   start: noop,
 });
@@ -82,6 +85,10 @@ export function SmoothScrollProvider({
             el.getBoundingClientRect().top + window.scrollY + offset,
           );
         }
+      },
+      toTop: () => {
+        lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+        window.scrollTo(0, 0);
       },
       stop: () => lenisRef.current?.stop(),
       start: () => lenisRef.current?.start(),

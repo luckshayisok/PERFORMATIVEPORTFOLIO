@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { work } from '../data/site';
 import { gsap, useGSAP, ScrollTrigger } from '../lib/gsap';
 import { RevealText } from '../components/RevealText';
 import { usePageTransition } from '../components/Transition/Transition';
+import { useSmoothScroll } from '../lib/SmoothScroll';
 import { NotFound } from './NotFound';
 import styles from './WorkDetail.module.css';
 
@@ -16,7 +17,12 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
 
   const index = work.findIndex((w) => w.slug === slug);
   const item = index >= 0 ? work[index] : undefined;
-  const next = item ? work[(index + 1) % work.length] : undefined;
+  const { toTop } = useSmoothScroll();
+
+  // a project always opens at its top, however far down the page you clicked
+  useLayoutEffect(() => {
+    toTop();
+  }, [slug, toTop]);
 
   useEffect(() => {
     if (item) document.title = `${item.name} — Lakshya Maheshwari`;
@@ -204,7 +210,7 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
 
         <section className={styles.hl} aria-labelledby="hl-title">
           <h2 id="hl-title" className={styles.hlTitle}>
-What it involved
+            What it involved
           </h2>
           <ul>
             {item.highlights.map((h, i) => (
@@ -217,21 +223,6 @@ What it involved
             ))}
           </ul>
         </section>
-
-        {next && (
-          <a
-            href={`/work/${next.slug}`}
-            className={styles.next}
-            data-cursor="hover"
-            onClick={(e) => {
-              e.preventDefault();
-              go(`/work/${next.slug}`);
-            }}
-          >
-            <span className={styles.nextLabel}>Next project</span>
-            <span className={styles.nextName}>{next.name}</span>
-          </a>
-        )}
       </div>
     </main>
   );
