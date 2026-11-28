@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Hero } from '../sections/Hero/Hero';
 import { Work } from '../sections/Work/Work';
 import { Stack } from '../sections/Stack/Stack';
+import { Memes } from '../sections/Memes/Memes';
 import { About } from '../sections/About/About';
 import { Contact } from '../sections/Contact/Contact';
 import { Resume } from '../components/Resume/Resume';
@@ -36,6 +37,7 @@ export function Home({ reduced }: { reduced: boolean }) {
       <Hero reduced={reduced} onOpenResume={openResume} />
       <Work reduced={reduced} />
       <Stack reduced={reduced} />
+      <Memes reduced={reduced} />
       <About reduced={reduced} />
       <Contact reduced={reduced} onOpenResume={openResume} />
 

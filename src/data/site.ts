@@ -69,9 +69,78 @@ export const about = {
   ],
 } as const;
 
+/* ---- the meme wall ----
+   To add a meme image: drop the file in public/memes/ and add an entry with
+   `src: '/memes/<file name>'` and an `alt` that describes the picture.
+   Entries with `top` / `bottom` instead of `src` are drawn as text memes,
+   so the wall still works before any images are added. */
+export type Meme = {
+  /** an image in public/memes, e.g. '/memes/rag.jpg' */
+  src?: string;
+  /** what the picture shows, for screen readers; needed with `src` */
+  alt?: string;
+  /** the image's pixel size, so its polaroid holds its shape while loading */
+  width?: number;
+  height?: number;
+  /** text meme lines, used when there is no `src` */
+  top?: string;
+  bottom?: string;
+  /** the handwritten note under the meme */
+  caption: string;
+};
+
+export const memes: Meme[] = [
+  {
+    src: '/memes/cj-oye-chatgpt.webp',
+    width: 426,
+    height: 462,
+    alt: 'CJ from GTA San Andreas grinning at a laptop, captioned "Oye ChatGPT".',
+    caption: 'How every debugging session starts (via @CJ_Pumpfun)',
+  },
+  {
+    top: 'Me: adds RAG so the model stops making things up',
+    bottom: 'The model: cites a document that does not exist',
+    caption: 'Why Veritas-RAG exists',
+  },
+  {
+    src: '/memes/cj-cat-photo.webp',
+    width: 374,
+    height: 554,
+    alt: 'CJ crouching on a sidewalk, carefully taking a phone photo of a kitten.',
+    caption: 'Screenshotting the one answer with zero hallucinations',
+  },
+  {
+    src: '/memes/cj-coke-thermos.webp',
+    width: 362,
+    height: 404,
+    alt: 'CJ smiling as he pours a bottle of Coca-Cola into a red thermos.',
+    caption: 'Packing for a long night of prompt tuning',
+  },
+  {
+    top: 'Chunk size 512: garbage',
+    bottom: 'Chunk size 513: works perfectly, nobody knows why',
+    caption: 'Chunking strategy, explained',
+  },
+  {
+    src: '/memes/cj-office-coffee.webp',
+    width: 366,
+    height: 376,
+    alt: 'CJ at an office desk with a lanyard, sipping iced coffee through a straw.',
+    caption: 'Me while the embeddings finish indexing',
+  },
+  {
+    src: '/memes/cj-750am.webp',
+    width: 426,
+    height: 306,
+    alt: 'CJ jolting awake in bed next to an alarm clock showing 7:50 AM.',
+    caption: 'When the demo is at 8 and the RAG still makes things up',
+  },
+];
+
 export const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'Toolkit', href: '#stack' },
+  { label: 'Memes', href: '#memes' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ] as const;
