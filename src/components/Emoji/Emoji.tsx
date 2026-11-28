@@ -297,17 +297,6 @@ const DRAW: Record<EmojiName, () => React.JSX.Element> = {
   'me-hmm': () => <Me mood="hmm" />,
 };
 
-/** what each emoji shows, for screen readers when it stands alone */
-export const EMOJI_LABEL: Record<EmojiName, string> = {
-  dietcoke: 'A smiling Diet Coke can',
-  llm: 'A happy chat bubble with sparkles',
-  rag: 'A document under a smiling magnifying glass',
-  hallucinate: 'A robot with spiral eyes, hallucinating',
-  me: 'Lakshya, grinning',
-  'me-coke': 'Lakshya, grinning with a Diet Coke',
-  'me-hmm': 'Lakshya, finger on lip, thinking it over',
-};
-
 /**
  * One custom emoji. Decorative by default; pass `label` when the emoji is
  * the only thing carrying meaning.

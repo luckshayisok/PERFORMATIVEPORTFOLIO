@@ -7,6 +7,7 @@ import { useMagnetic } from '../../lib/useMagnetic';
 import { usePageTransition } from '../Transition/Transition';
 import { Emoji } from '../Emoji/Emoji';
 import { Art } from '../Art';
+import { EmailMenu } from '../EmailMenu/EmailMenu';
 import styles from './Header.module.css';
 
 function StackedLabel({ label }: { label: string }) {
@@ -27,7 +28,7 @@ export function Header({ reduced }: { reduced: boolean }) {
   const { go } = usePageTransition();
   const location = useLocation();
   const firstOverlayLink = useRef<HTMLAnchorElement>(null);
-  const ctaRef = useMagnetic<HTMLAnchorElement>(0.2, reduced);
+  const ctaRef = useMagnetic<HTMLButtonElement>(0.2, reduced);
 
   const onHome = location.pathname === '/';
 
@@ -129,15 +130,9 @@ export function Header({ reduced }: { reduced: boolean }) {
               ))}
             </ul>
 
-            <a
-              ref={ctaRef}
-              href={`mailto:${profile.email}`}
-              className={styles.cta}
-              data-cursor="hover"
-            >
-              <span className="sr-only">Let’s talk — email me</span>
+            <EmailMenu buttonRef={ctaRef} className={styles.cta} label="Let’s talk: email me" align="right">
               <StackedLabel label="Let’s talk" />
-            </a>
+            </EmailMenu>
           </nav>
 
           <button
@@ -179,9 +174,9 @@ export function Header({ reduced }: { reduced: boolean }) {
             ))}
           </ul>
         </nav>
-        <a href={`mailto:${profile.email}`} className={styles.overlayMail}>
-          {profile.emailDisplay}
-        </a>
+        <EmailMenu className={styles.overlayMail} label={`Email ${profile.email}`}>
+          {profile.email}
+        </EmailMenu>
       </div>
     </>
   );

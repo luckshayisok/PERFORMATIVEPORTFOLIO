@@ -3,6 +3,7 @@ import { chapters, mascot, profile } from '../../data/site';
 import { gsap, useGSAP } from '../../lib/gsap';
 import { Emoji } from '../../components/Emoji/Emoji';
 import { Art } from '../../components/Art';
+import { EmailMenu } from '../../components/EmailMenu/EmailMenu';
 import styles from './Contact.module.css';
 
 const YEAR = new Date().getFullYear();
@@ -44,9 +45,7 @@ export function Contact({ reduced, onOpenResume }: { reduced: boolean; onOpenRes
           Got a role, an LLM project, or a model that keeps making things up? I reply fast.
         </p>
 
-        <a className={styles.big} href={`mailto:${profile.email}`}>
-          Email me
-        </a>
+        <EmailMenu className={styles.big}>Email me</EmailMenu>
 
         <ul className={styles.links}>
           <li>

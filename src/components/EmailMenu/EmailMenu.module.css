@@ -1,0 +1,72 @@
+/* ============================================================
+   EMAIL MENU — a little sticker sheet of ways to write
+   ============================================================ */
+
+.wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: max-content;
+  min-width: 230px;
+  padding: 14px;
+  background: var(--paper);
+  border: var(--outline);
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--ink);
+  text-align: left;
+  animation: pop 0.18s var(--pop);
+}
+
+.right {
+  left: auto;
+  right: 0;
+  translate: none;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+.item {
+  display: block;
+  font-family: var(--brico);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--ink);
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  text-align: left;
+  cursor: pointer;
+}
+.item:hover,
+.item:focus-visible {
+  background: var(--butter);
+}
+
+.copy {
+  background: var(--mint);
+}
+
+.address {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-dim);
+  padding: 2px 4px 0;
+  word-break: break-all;
+}
