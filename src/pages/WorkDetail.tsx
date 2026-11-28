@@ -5,6 +5,8 @@ import { gsap, useGSAP, ScrollTrigger } from '../lib/gsap';
 import { RevealText } from '../components/RevealText';
 import { usePageTransition } from '../components/Transition/Transition';
 import { useSmoothScroll } from '../lib/SmoothScroll';
+import { Emoji } from '../components/Emoji/Emoji';
+import { Art } from '../components/Art';
 import { NotFound } from './NotFound';
 import styles from './WorkDetail.module.css';
 
@@ -85,7 +87,9 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
 
         <div className={styles.head}>
           <span className={styles.code} aria-hidden="true">
-            {item.emoji}
+            <Art src={item.art} size={56}>
+              {item.icon ? <Emoji name={item.icon} size={40} /> : item.emoji}
+            </Art>
           </span>
           <span className={styles.id}>
             {item.label === 'CLIENT' ? 'Client project' : 'Personal project'}, {item.year}
@@ -115,7 +119,11 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
           </picture>
         ) : (
           <div className={styles.plate} aria-hidden="true">
-            <span>{item.emoji}</span>
+            <span>
+              <Art src={item.art} size="86%">
+                {item.icon ? <Emoji name={item.icon} size="64%" /> : item.emoji}
+              </Art>
+            </span>
           </div>
         )}
 

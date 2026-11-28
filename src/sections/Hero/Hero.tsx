@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { hero, profile } from '../../data/site';
 import { gsap, useGSAP } from '../../lib/gsap';
+import { Emoji } from '../../components/Emoji/Emoji';
+import { Art } from '../../components/Art';
 import styles from './Hero.module.css';
 
 /**
@@ -104,12 +106,16 @@ export function Hero({
           <li
             key={s.text}
             className={`${styles.sticker} ${styles[s.shape]} ${styles[s.tone]} ${s.big ? styles.big : ''}`}
+            aria-label={s.iconOnly ? s.text : undefined}
             style={{ left: `${s.x}%`, top: `${s.y}%`, ['--rot' as string]: `${s.rot}deg` }}
             tabIndex={0}
             onPointerDown={onPointerDown}
             onKeyDown={onKeyDown}
           >
-            {s.text}
+            <Art src={s.art} className={styles.icon}>
+              {s.icon && <Emoji name={s.icon} className={styles.icon} />}
+            </Art>
+            {!s.iconOnly && <span>{s.text}</span>}
           </li>
         ))}
       </ul>

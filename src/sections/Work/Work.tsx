@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters, work } from '../../data/site';
 import { gsap, useGSAP } from '../../lib/gsap';
+import { Emoji } from '../../components/Emoji/Emoji';
+import { Art } from '../../components/Art';
 import styles from './Work.module.css';
 
 /* a sheet is roughly half the measure, the full measure on small screens */
@@ -59,7 +61,9 @@ export function Work({ reduced }: { reduced: boolean }) {
               }`}
             >
               <span className={styles.badge} aria-hidden="true">
-                {item.emoji}
+                <Art src={item.art} size={70}>
+                  {item.icon ? <Emoji name={item.icon} size={44} /> : item.emoji}
+                </Art>
               </span>
 
               {item.shot && (

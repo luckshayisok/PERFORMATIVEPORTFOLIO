@@ -42,6 +42,16 @@
 .logo {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
+}
+
+.logoFace {
+  rotate: -6deg;
+  transition: rotate 0.25s var(--pop), scale 0.25s var(--pop);
+}
+.logo:hover .logoFace {
+  rotate: 8deg;
+  scale: 1.12;
 }
 
 .logoText {

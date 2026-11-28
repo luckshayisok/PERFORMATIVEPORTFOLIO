@@ -1,6 +1,8 @@
 import { useRef } from 'react';
-import { chapters, profile } from '../../data/site';
+import { chapters, mascot, profile } from '../../data/site';
 import { gsap, useGSAP } from '../../lib/gsap';
+import { Emoji } from '../../components/Emoji/Emoji';
+import { Art } from '../../components/Art';
 import styles from './Contact.module.css';
 
 const YEAR = new Date().getFullYear();
@@ -31,6 +33,9 @@ export function Contact({ reduced, onOpenResume }: { reduced: boolean; onOpenRes
   return (
     <section id="contact" ref={scope} className={styles.section} aria-labelledby="contact-title">
       <div className={`shell ${styles.inner}`}>
+        <Art src={mascot.contact} size={120} className={styles.face}>
+          <Emoji name="me-hmm" size={120} className={styles.face} />
+        </Art>
         <span className="chapter">{chapters.contact.no}</span>
         <h2 id="contact-title" className={styles.title}>
           {chapters.contact.title}

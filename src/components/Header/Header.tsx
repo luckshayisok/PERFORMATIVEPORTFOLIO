@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { navLinks, profile } from '../../data/site';
+import { mascot, navLinks, profile } from '../../data/site';
 import { useSmoothScroll } from '../../lib/SmoothScroll';
 import { ScrollTrigger, useGSAP } from '../../lib/gsap';
 import { useMagnetic } from '../../lib/useMagnetic';
 import { usePageTransition } from '../Transition/Transition';
+import { Emoji } from '../Emoji/Emoji';
+import { Art } from '../Art';
 import styles from './Header.module.css';
 
 function StackedLabel({ label }: { label: string }) {
@@ -103,6 +105,9 @@ export function Header({ reduced }: { reduced: boolean }) {
               so the accessible name never disagrees with the visible text */}
           <a href="/" className={styles.logo} onClick={handleHome}>
             <span className="sr-only">{`${profile.name} — home`}</span>
+            <Art src={mascot.logo} size={44} className={styles.logoFace}>
+              <Emoji name="me" size={40} className={styles.logoFace} />
+            </Art>
             <span className={styles.logoText} aria-hidden="true">
               lakshya
             </span>

@@ -29,6 +29,8 @@ export const profile = {
    The stickers scattered over the name. Each one is draggable; `x` and `y`
    are where it starts, as a percentage of the hero, and `rot` its tilt.
    `shape` picks the die-cut; `tone` picks the sticker colour. */
+import type { EmojiName } from '../components/Emoji/Emoji';
+
 export type StickerTone = 'butter' | 'pink' | 'mint' | 'paper' | 'ink';
 export type StickerShape = 'pill' | 'circle' | 'tag';
 
@@ -38,13 +40,27 @@ export const hero = {
   intro:
     'Software engineer in Delhi building with LLMs: RAG pipelines, semantic search, conversational AI and voice agents that answer from real data instead of guessing.',
   stickers: [
-    { text: 'RAG pipelines', shape: 'pill', tone: 'butter', x: 50, y: 6, rot: -8 },
-    { text: 'hallucinations down 40%', shape: 'circle', tone: 'pink', x: 70, y: 40, rot: 6 },
+    { text: 'RAG pipelines', icon: 'rag', art: '/stickers/rag-pipelines.webp', shape: 'pill', tone: 'butter', x: 50, y: 6, rot: -8 },
+    { text: 'hallucinations down 40%', icon: 'hallucinate', art: '/stickers/hallucinations.webp', shape: 'circle', tone: 'pink', x: 70, y: 40, rot: 6 },
     { text: 'voice agents that talk back', shape: 'tag', tone: 'mint', x: 4, y: 80, rot: -4 },
-    { text: '😎', shape: 'circle', tone: 'butter', x: 82, y: 8, rot: 12, big: true },
+    { text: 'Lakshya, grinning with a Diet Coke', icon: 'me-coke', art: '/stickers/hero.webp', iconOnly: true, shape: 'circle', tone: 'butter', x: 82, y: 8, rot: 12, big: true },
     { text: 'answers in under 350ms', shape: 'pill', tone: 'ink', x: 44, y: 76, rot: 3 },
-    { text: 'runs on Diet Coke', shape: 'tag', tone: 'paper', x: 28, y: 4, rot: 9 },
-  ] as { text: string; shape: StickerShape; tone: StickerTone; x: number; y: number; rot: number; big?: boolean }[],
+    { text: 'runs on Diet Coke', icon: 'dietcoke', art: '/stickers/diet-coke.webp', shape: 'tag', tone: 'paper', x: 28, y: 4, rot: 9 },
+  ] as {
+    text: string;
+    /** a custom emoji drawn on the sticker */
+    icon?: EmojiName;
+    /** a sticker image in public/stickers; replaces `icon` once the file exists */
+    art?: string;
+    /** show only the emoji; `text` becomes its label */
+    iconOnly?: boolean;
+    shape: StickerShape;
+    tone: StickerTone;
+    x: number;
+    y: number;
+    rot: number;
+    big?: boolean;
+  }[],
 } as const;
 
 /* ---- section names ---- */
@@ -137,6 +153,15 @@ export const memes: Meme[] = [
   },
 ];
 
+/* ---- the mascot ----
+   Cat stickers that stand in for Lakshya around the site. Until a file
+   exists, each spot shows the drawn cartoon instead. */
+export const mascot = {
+  logo: '/stickers/logo.webp',
+  about: '/stickers/about.webp',
+  contact: '/stickers/contact.webp',
+} as const;
+
 export const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'Toolkit', href: '#stack' },
@@ -181,6 +206,10 @@ export type WorkItem = {
   plate: PlateKind;
   /** the emoji printed on the project's corner sticker */
   emoji: string;
+  /** a custom emoji to use instead of `emoji` */
+  icon?: EmojiName;
+  /** a sticker image in public/stickers; replaces `icon` and `emoji` once the file exists */
+  art?: string;
   /** an LLM sits at the core of it, so it gets the 'LLM inside' sticker */
   llm?: boolean;
   commits?: number;
@@ -191,7 +220,9 @@ export const work: WorkItem[] = [
     code: 'VRT',
     id: 'VRT 06-25-04',
     slug: 'veritas-rag',
+    art: '/stickers/veritas-rag.webp',
     emoji: '🔎',
+    icon: 'rag',
     llm: true,
     label: 'PERSONAL',
     name: 'Veritas-RAG',
@@ -223,7 +254,9 @@ export const work: WorkItem[] = [
     code: 'CPL',
     id: 'CPL 08-26-10',
     slug: 'code-copilot',
+    art: '/stickers/code-copilot.webp',
     emoji: '🧠',
+    icon: 'llm',
     llm: true,
     label: 'PERSONAL',
     name: 'Code Copilot',
@@ -247,6 +280,7 @@ export const work: WorkItem[] = [
     code: 'PRP',
     id: 'PRP 09-26-05',
     slug: 'prepify',
+    art: '/stickers/prepify.webp',
     emoji: '🎤',
     llm: true,
     label: 'PERSONAL',
@@ -282,6 +316,7 @@ export const work: WorkItem[] = [
     code: 'MED',
     id: 'MED 09-26-06',
     slug: 'medassist',
+    art: '/stickers/medassist.webp',
     emoji: '💊',
     label: 'PERSONAL',
     name: 'MedAssist',
@@ -307,6 +342,7 @@ export const work: WorkItem[] = [
     code: 'GNX',
     id: 'GNX 04-26-07',
     slug: 'geonix',
+    art: '/stickers/geonix.webp',
     emoji: '📍',
     label: 'PERSONAL',
     name: 'Geonix',
@@ -341,6 +377,7 @@ export const work: WorkItem[] = [
     code: 'KZN',
     id: 'KZN 08-26-09',
     slug: 'kaizen',
+    art: '/stickers/kaizen.webp',
     emoji: '🔥',
     label: 'PERSONAL',
     name: 'Kaizen',
@@ -375,6 +412,7 @@ export const work: WorkItem[] = [
     code: 'JOB',
     id: 'JOB 07-26-08',
     slug: 'job-monitor',
+    art: '/stickers/job-monitor.webp',
     emoji: '📨',
     label: 'PERSONAL',
     name: 'Job Monitor',

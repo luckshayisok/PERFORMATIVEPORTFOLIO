@@ -126,11 +126,28 @@
   box-shadow: var(--die), 14px 18px 0 3px rgba(27, 26, 85, 0.25);
 }
 
+.icon {
+  width: 2.6em;
+  height: 2.6em;
+  margin: -6px 6px -6px -4px;
+}
+.circle .icon {
+  width: 3.8em;
+  height: 3.8em;
+  margin: -10px 0 0;
+}
+.big .icon {
+  width: 124px;
+  height: 124px;
+  margin: 0;
+}
+
 .pill {
   border-radius: 999px;
   padding: 11px 20px;
 }
 .circle {
+  flex-direction: column;
   border-radius: 50%;
   width: 138px;
   height: 138px;

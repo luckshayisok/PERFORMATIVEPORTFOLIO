@@ -101,3 +101,15 @@
   font-size: 15px;
   font-weight: 600;
 }
+
+/* thinking it over: the drawn face with a finger on its lip */
+.face {
+  padding: 8px;
+  background: var(--mint);
+  border-radius: 50%;
+  border: 5px solid var(--paper);
+  box-shadow: var(--die), 6px 8px 0 3px rgba(27, 26, 85, 0.25);
+  rotate: 5deg;
+  overflow: hidden !important;
+  margin-bottom: 6px;
+}

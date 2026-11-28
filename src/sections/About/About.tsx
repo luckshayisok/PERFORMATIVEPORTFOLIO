@@ -1,6 +1,8 @@
 import { useRef } from 'react';
-import { about, chapters, profile } from '../../data/site';
+import { about, chapters, mascot, profile } from '../../data/site';
 import { gsap, useGSAP } from '../../lib/gsap';
+import { Emoji } from '../../components/Emoji/Emoji';
+import { Art } from '../../components/Art';
 import styles from './About.module.css';
 
 /**
@@ -31,9 +33,14 @@ export function About({ reduced }: { reduced: boolean }) {
       <div className={`shell ${styles.grid}`}>
         <div className={styles.body}>
           <span className="chapter">{chapters.about.no}</span>
-          <h2 id="about-title" className="title">
-            {chapters.about.title}
-          </h2>
+          <div className={styles.hello}>
+            <Art src={mascot.about} size={96} className={styles.face}>
+              <Emoji name="me" size={96} className={styles.face} />
+            </Art>
+            <h2 id="about-title" className="title">
+              {chapters.about.title}
+            </h2>
+          </div>
           <p className={styles.lead}>{profile.bio[0]}</p>
           <p className="prose">{profile.bio[1]}</p>
           <p className="prose">{profile.bioTail}</p>
