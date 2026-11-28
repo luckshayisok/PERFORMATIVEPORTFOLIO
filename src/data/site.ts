@@ -114,16 +114,11 @@ export const memes: Meme[] = [
     caption: 'How every debugging session starts (via @CJ_Pumpfun)',
   },
   {
-    top: 'Me: adds RAG so the model stops making things up',
-    bottom: 'The model: cites a document that does not exist',
-    caption: 'Why Veritas-RAG exists',
-  },
-  {
     src: '/memes/cj-cat-photo.webp',
     width: 374,
     height: 554,
     alt: 'CJ crouching on a sidewalk, carefully taking a phone photo of a kitten.',
-    caption: 'Screenshotting the one answer with zero hallucinations',
+    caption: 'When the model gets it right on the first try and you need proof',
   },
   {
     src: '/memes/cj-coke-thermos.webp',
@@ -131,11 +126,6 @@ export const memes: Meme[] = [
     height: 404,
     alt: 'CJ smiling as he pours a bottle of Coca-Cola into a red thermos.',
     caption: 'Packing for a long night of prompt tuning',
-  },
-  {
-    top: 'Chunk size 512: garbage',
-    bottom: 'Chunk size 513: works perfectly, nobody knows why',
-    caption: 'Chunking strategy, explained',
   },
   {
     src: '/memes/cj-office-coffee.webp',
@@ -150,6 +140,20 @@ export const memes: Meme[] = [
     height: 306,
     alt: 'CJ jolting awake in bed next to an alarm clock showing 7:50 AM.',
     caption: 'When the demo is at 8 and the RAG still makes things up',
+  },
+  {
+    src: '/memes/cj-bed-phone.webp',
+    alt: 'CJ lying in bed, grinning at his phone.',
+    width: 380,
+    height: 526,
+    caption: 'Me in bed at 2am, reading one more LLM paper',
+  },
+  {
+    src: '/memes/cj-delay.webp',
+    alt: 'CJ seen from behind on a subway platform under a sign that says DELAY.',
+    width: 512,
+    height: 560,
+    caption: 'Waiting on a rate-limited API',
   },
 ];
 
