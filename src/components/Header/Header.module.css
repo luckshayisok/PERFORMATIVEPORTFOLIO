@@ -164,11 +164,16 @@
   padding: 96px var(--gutter) 48px;
   background: var(--sky);
   opacity: 0;
-  transition: opacity 0.25s var(--ease);
+  /* `display: flex` beats the `hidden` attribute, so without this the closed
+     menu lies over the page unseen and catches every tap */
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease), visibility 0s 0.25s;
 }
 
 .overlayOpen {
   opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s var(--ease), visibility 0s;
 }
 
 .overlayList {

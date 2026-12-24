@@ -77,6 +77,8 @@ export function Header({ reduced }: { reduced: boolean }) {
       go(`/${href}`);
       return;
     }
+    // the open menu paused scrolling, and a paused Lenis ignores scrollTo
+    start();
     const el = document.querySelector(href);
     if (el instanceof HTMLElement) scrollTo(el, -1);
   };
@@ -85,6 +87,7 @@ export function Header({ reduced }: { reduced: boolean }) {
     e.preventDefault();
     setMenuOpen(false);
     if (onHome) {
+      start();
       scrollTo(0);
       window.scrollTo(0, 0);
     } else {

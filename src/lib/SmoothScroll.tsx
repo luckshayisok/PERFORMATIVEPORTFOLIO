@@ -70,6 +70,9 @@ export function SmoothScrollProvider({
       scrollTo: (target, offset = 0) => {
         const lenis = lenisRef.current;
         if (lenis) {
+          // just after a route change Lenis still has the old page's height,
+          // and would stop short at the bottom of that
+          lenis.resize();
           lenis.scrollTo(target, { offset });
           return;
         }
