@@ -120,25 +120,11 @@ export type Meme = {
 
 export const memes: Meme[] = [
   {
-    src: '/memes/cj-oye-chatgpt.webp',
-    width: 426,
-    height: 462,
-    alt: 'CJ from GTA San Andreas grinning at a laptop, captioned "Oye ChatGPT".',
-    caption: 'How every debugging session starts (via @CJ_Pumpfun)',
-  },
-  {
     src: '/memes/cj-cat-photo.webp',
     width: 374,
     height: 554,
     alt: 'CJ crouching on a sidewalk, carefully taking a phone photo of a kitten.',
     caption: 'When the model gets it right on the first try and you need proof',
-  },
-  {
-    src: '/memes/cj-coke-thermos.webp',
-    width: 362,
-    height: 404,
-    alt: 'CJ smiling as he pours a bottle of Coca-Cola into a red thermos.',
-    caption: 'Packing for a long night of prompt tuning',
   },
   {
     src: '/memes/cj-office-coffee.webp',
@@ -153,13 +139,6 @@ export const memes: Meme[] = [
     height: 306,
     alt: 'CJ jolting awake in bed next to an alarm clock showing 7:50 AM.',
     caption: 'When the demo is at 8 and the RAG still makes things up',
-  },
-  {
-    src: '/memes/cj-bed-phone.webp',
-    alt: 'CJ lying in bed, grinning at his phone.',
-    width: 380,
-    height: 526,
-    caption: 'Me in bed at 2am, reading one more LLM paper',
   },
   {
     src: '/memes/cj-delay.webp',
