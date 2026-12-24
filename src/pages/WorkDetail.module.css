@@ -213,7 +213,7 @@
   box-shadow: 4px 4px 0 var(--ink);
 }
 .linkPrimary {
-  background: var(--pink);
+  background: var(--accent);
   color: var(--paper);
 }
 .linkBtn:hover {

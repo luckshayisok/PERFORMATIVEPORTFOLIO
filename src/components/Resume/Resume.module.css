@@ -84,7 +84,7 @@
 }
 
 .solid {
-  background: var(--pink);
+  background: var(--accent);
   color: var(--paper);
 }
 

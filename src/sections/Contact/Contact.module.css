@@ -38,7 +38,7 @@
   font-size: clamp(30px, 5vw, 52px);
   padding: 18px 48px;
   border-radius: 999px;
-  background: var(--pink);
+  background: var(--accent);
   color: var(--paper);
   border: var(--outline);
   box-shadow: 9px 9px 0 var(--ink);

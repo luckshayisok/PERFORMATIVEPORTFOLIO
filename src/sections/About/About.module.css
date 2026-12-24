@@ -104,7 +104,7 @@
 
 .aside {
   position: relative;
-  background: var(--pink);
+  background: var(--accent);
   color: var(--paper);
   border: var(--outline);
   border-radius: 6px 32px;

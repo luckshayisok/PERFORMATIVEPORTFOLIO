@@ -17,7 +17,7 @@
 
   /* older names kept so every module reads from the same palette */
   --paper-2: #e6eaff;
-  --accent: #d6246e; /* pink darkened for text: 5.1:1 on white */
+  --accent: #d6246e; /* the pink for text, or under white text: 4.8:1 */
   --bg: var(--sky);
   --fg: var(--ink);
   --fg-mid: rgba(27, 26, 85, 0.86);
@@ -134,7 +134,7 @@ video {
 }
 
 ::selection {
-  background: var(--pink);
+  background: var(--accent);
   color: var(--paper);
 }
 

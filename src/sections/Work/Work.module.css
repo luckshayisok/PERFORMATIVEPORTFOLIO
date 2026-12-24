@@ -71,7 +71,7 @@
   background: var(--paper);
 }
 .pink {
-  background: var(--pink);
+  background: var(--accent);
   color: var(--paper);
 }
 .mint {
