@@ -54,6 +54,11 @@ export function Contact({ reduced, onOpenResume }: { reduced: boolean; onOpenRes
             </a>
           </li>
           <li>
+            <a className={styles.link} href={profile.linkedin} target="_blank" rel="noreferrer noopener">
+              LinkedIn
+            </a>
+          </li>
+          <li>
             <a className={styles.link} href={`tel:${profile.phone}`}>
               Call {profile.phoneDisplay}
             </a>

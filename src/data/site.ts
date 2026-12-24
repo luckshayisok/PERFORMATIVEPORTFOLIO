@@ -13,6 +13,7 @@ export const profile = {
   phone: '+919354585287',
   phoneDisplay: '+91 93545 85287',
   github: 'https://github.com/luckshayisok',
+  linkedin: 'https://www.linkedin.com/in/lakshya-maheshwari-b686131b3/',
   /** served from /public; replace the file to update the download */
   resume: '/Lakshya-Maheshwari-Resume.pdf',
   resumeName: 'Lakshya-Maheshwari-Resume.pdf',
@@ -69,6 +70,18 @@ export const chapters = {
   stack: { no: 'Toolkit', title: 'What I build with' },
   about: { no: 'About', title: 'Hi, I’m Lakshya' },
   contact: { no: 'Contact', title: 'Let’s build something' },
+} as const;
+
+/* ---- the job card in About ----
+   Newest role first; keep it in step with the résumé. */
+export const job = {
+  title: 'Where I work',
+  company: 'Team Computers',
+  place: 'Noida, India',
+  roles: [
+    { title: 'Software Developer', dates: 'Jul 2026 to now' },
+    { title: 'Full-Stack Developer Intern', dates: 'Jan to Jun 2026' },
+  ],
 } as const;
 
 /* ---- the about stickers ----

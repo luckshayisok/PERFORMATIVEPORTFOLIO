@@ -1,13 +1,13 @@
 import { useRef } from 'react';
-import { about, chapters, mascot, profile } from '../../data/site';
+import { about, chapters, job, mascot, profile } from '../../data/site';
 import { gsap, useGSAP } from '../../lib/gsap';
 import { Emoji } from '../../components/Emoji/Emoji';
 import { Art } from '../../components/Art';
 import styles from './About.module.css';
 
 /**
- * About: the prose on the left, and beside it a sticker for each part of
- * an LLM system I spend my time on.
+ * About: the prose on the left, and beside it where I work and a sticker
+ * for each part of an LLM system I spend my time on.
  */
 export function About({ reduced }: { reduced: boolean }) {
   const scope = useRef<HTMLElement>(null);
@@ -46,15 +46,34 @@ export function About({ reduced }: { reduced: boolean }) {
           <p className="prose">{profile.bioTail}</p>
         </div>
 
-        <div className={styles.aside}>
-          <p className={styles.asideTitle}>The parts of an LLM app I obsess over</p>
-          <ul className={styles.tags}>
-            {about.tags.map((tag) => (
-              <li key={tag} className={styles.tag}>
-                {tag}
-              </li>
-            ))}
-          </ul>
+        <div className={styles.side}>
+          <div className={styles.job}>
+            <p className={styles.jobLabel}>{job.title}</p>
+            <h3 className={styles.company}>{job.company}</h3>
+            <p className={styles.place}>{job.place}</p>
+            <ul className={styles.roles}>
+              {job.roles.map((role) => (
+                <li key={role.title} className={styles.role}>
+                  <span className={styles.roleTitle}>{role.title}</span>
+                  <span className={styles.dates}>{role.dates}</span>
+                </li>
+              ))}
+            </ul>
+            <a className={styles.linkedin} href={profile.linkedin} target="_blank" rel="noreferrer noopener">
+              LinkedIn
+            </a>
+          </div>
+
+          <div className={styles.aside}>
+            <p className={styles.asideTitle}>The parts of an LLM app I obsess over</p>
+            <ul className={styles.tags}>
+              {about.tags.map((tag) => (
+                <li key={tag} className={styles.tag}>
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

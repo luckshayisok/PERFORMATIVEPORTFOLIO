@@ -75,7 +75,7 @@
   background: var(--mint);
   rotate: -2deg;
 }
-.links li:nth-child(3) .link {
+.links li:nth-child(4) .link {
   background: var(--butter);
   rotate: 2deg;
 }
