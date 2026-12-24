@@ -42,10 +42,10 @@ export const hero = {
     'Software engineer in Delhi building with LLMs: RAG pipelines, semantic search, conversational AI and voice agents that answer from real data instead of guessing.',
   stickers: [
     { text: 'RAG pipelines', icon: 'rag', art: '/stickers/rag-pipelines.webp', shape: 'pill', tone: 'butter', x: 50, y: 6, rot: -8 },
-    { text: 'hallucinations down 40%', icon: 'hallucinate', art: '/stickers/hallucinations.webp', shape: 'circle', tone: 'pink', x: 70, y: 40, rot: 6 },
+    { text: 'no making stuff up', icon: 'hallucinate', art: '/stickers/hallucinations.webp', shape: 'circle', tone: 'pink', x: 70, y: 40, rot: 6 },
     { text: 'voice agents that talk back', shape: 'tag', tone: 'mint', x: 4, y: 80, rot: -4 },
     { text: 'Lakshya, grinning with a Diet Coke', icon: 'me-coke', art: '/stickers/hero.webp', iconOnly: true, shape: 'circle', tone: 'butter', x: 82, y: 8, rot: 12, big: true },
-    { text: 'answers in under 350ms', shape: 'pill', tone: 'ink', x: 44, y: 76, rot: 3 },
+    { text: 'semantic search', shape: 'pill', tone: 'ink', x: 44, y: 76, rot: 3 },
     { text: 'runs on Diet Coke', icon: 'dietcoke', art: '/stickers/diet-coke.webp', shape: 'tag', tone: 'paper', x: 28, y: 4, rot: 9 },
   ] as {
     text: string;
@@ -320,9 +320,9 @@ export const work: WorkItem[] = [
       'Retrieval runs over a FAISS index built by a Sentence-Transformers embedding pipeline, and Gemini synthesises the answer from what comes back — so every claim is anchored to a document that actually exists.',
     ],
     highlights: [
-      'Semantic retrieval across 500+ corporate assets, at 92% accuracy.',
-      'Query latency under 350ms, through chunking strategy and tuned cosine-similarity search.',
-      'A secure Gemini API integration whose prompt engineering cut hallucinations by 40%.',
+      'Semantic retrieval over company documents, through a FAISS index.',
+      'Chunking and cosine-similarity search, both tuned for query speed.',
+      'A secure Gemini API integration, with prompts written to keep hallucinations down.',
     ],
     stack: [
       'Python',
