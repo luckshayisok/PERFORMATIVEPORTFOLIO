@@ -178,6 +178,23 @@ import type { PlateKind } from '../lib/plot';
 
 export type WorkLabel = 'CLIENT' | 'PERSONAL';
 
+/** A benchmark drawn as a line chart: one main line against its baselines. */
+export type Bench = {
+  title: string;
+  /** what the chart shows, for screen readers */
+  alt: string;
+  yLabel: string;
+  xLabel: string;
+  /** how it was measured, printed under the chart on the project page */
+  note: string;
+  /** measured points, drawn on a log2 axis */
+  x: number[];
+  /** gridlines, and the value at the top of the plot */
+  ticks: number[];
+  max: number;
+  series: { name: string; values: number[]; main?: boolean }[];
+};
+
 export type WorkItem = {
   code: string;
   id: string;
@@ -194,6 +211,8 @@ export type WorkItem = {
   /** Real links only. Client work has none — it is not mine to publish. */
   repo?: string;
   demo?: string;
+  /** what the demo button says, when 'Live site' is not what it opens */
+  demoLabel?: string;
   /** A real screenshot of the running project. Where there is no public
       build to photograph, the card falls back to the plate below. */
   shot?: {
@@ -204,6 +223,8 @@ export type WorkItem = {
     height: number;
     alt: string;
   };
+  /** Measured results, drawn as a chart where the screenshot would go. */
+  bench?: Bench;
   /** Which generator draws this project's plate when there is no shot, and
       the one number that cannot be counted from this file: commits in its
       public repository, read from the GitHub API on 2026-10-03. */
@@ -220,6 +241,53 @@ export type WorkItem = {
 };
 
 export const work: WorkItem[] = [
+  {
+    code: 'VLM',
+    id: 'VLM 12-26-11',
+    slug: 'mini-vllm',
+    art: '/stickers/diet-coke.webp',
+    emoji: '⚡',
+    llm: true,
+    label: 'PERSONAL',
+    name: 'mini-vLLM',
+    tagline: 'An LLM inference server, written from scratch.',
+    year: '2026',
+    role: 'Author',
+    tags: ['PyTorch', 'Triton', 'CUDA graphs', 'FastAPI'],
+    summary: [
+      'An inference server that answers 64 requests at once on a 4 GB laptop GPU, at 1,234 tokens per second. The model code, attention, KV cache, scheduler, sampler and API are about 1,700 lines of Python. Only PyTorch, the tokenizer and the weights are borrowed.',
+      'Generating a token means reading every weight of the model from GPU memory. With one user, the GPU mostly waits on that memory. With 64 users in the same step, the weights are read once for all of them, so the whole design is about keeping as many requests in each step as memory allows.',
+    ],
+    highlights: [
+      'At 32 requests at once, the median wait for a first token is 0.6 seconds. Served one at a time, it is 50.',
+      'A paged KV cache in 16-token blocks wastes 1.4% of its memory, against 73% when every request reserves its maximum length.',
+      'Continuous batching, a Triton attention kernel and CUDA graphs reach 4.3× the throughput of static batching on requests of mixed length.',
+      'Greedy output matches Hugging Face transformers token for token on every code path, across 6 test prompts.',
+      'The API is OpenAI-compatible, so the official client streams from it by changing only the base URL.',
+    ],
+    stack: ['Python', 'PyTorch', 'Triton', 'CUDA graphs', 'FastAPI'],
+    repo: 'https://github.com/luckshayisok/mini-vllm',
+    demo: 'https://luckshayisok.github.io/mini-vllm/',
+    demoLabel: 'Interactive guide',
+    /* rounded from results/bench_*.json in the repository */
+    bench: {
+      title: '62× the throughput of serving one request at a time',
+      alt: 'Line chart of output tokens per second. mini-vLLM climbs from 66 with one request to 1,234 with 64 at once. A naive loop stays near 20 and transformers near 16.',
+      yLabel: 'Output tokens per second',
+      xLabel: 'Requests at once (log scale)',
+      note: 'Qwen2.5-0.5B-Instruct in fp16 on an RTX 2050 Laptop GPU with 4 GB, 128 input and 64 output tokens per request. The naive loop and transformers baselines each handle one request at a time.',
+      x: [1, 8, 32, 64],
+      ticks: [0, 400, 800, 1200],
+      max: 1300,
+      series: [
+        { name: 'mini-vLLM', values: [66, 413, 962, 1234], main: true },
+        { name: 'naive loop', values: [19, 19, 20, 20] },
+        { name: 'transformers', values: [15, 15, 15, 16] },
+      ],
+    },
+    plate: 'strata',
+    commits: 2,
+  },
   {
     code: 'VRT',
     id: 'VRT 06-25-04',

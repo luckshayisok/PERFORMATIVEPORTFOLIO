@@ -7,6 +7,7 @@ import { usePageTransition } from '../components/Transition/Transition';
 import { useSmoothScroll } from '../lib/SmoothScroll';
 import { Emoji } from '../components/Emoji/Emoji';
 import { Art } from '../components/Art';
+import { Benchmark } from '../components/Benchmark/Benchmark';
 import { NotFound } from './NotFound';
 import styles from './WorkDetail.module.css';
 
@@ -96,9 +97,11 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
           </span>
         </div>
 
-        {/* the same image the index card carries, so the project is
+        {/* the same image or chart the index card carries, so the project is
             recognisable on arrival */}
-        {item.shot ? (
+        {item.bench ? (
+          <Benchmark bench={item.bench} />
+        ) : item.shot ? (
           <picture className={styles.shotWrap}>
             <source
               srcSet={item.shot.webpSet}
@@ -191,7 +194,7 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
                     rel="noreferrer noopener"
                     data-cursor="hover"
                   >
-                    <span>Live site</span>
+                    <span>{item.demoLabel ?? 'Live site'}</span>
                   </a>
                 )}
                 {item.repo && (

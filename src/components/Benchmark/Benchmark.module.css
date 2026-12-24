@@ -1,0 +1,258 @@
+/* ============================================================
+   BENCHMARK — a chart printed on its own sticker
+   ============================================================ */
+
+.bench {
+  --line-rest: #75749a; /* 4.4:1 on white */
+  margin: 0;
+  padding: clamp(18px, 3vw, 34px);
+  border: var(--outline);
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.compact {
+  padding: 18px 20px 14px;
+  border-radius: 14px;
+  box-shadow: none;
+  margin-bottom: 8px;
+}
+
+.head {
+  display: grid;
+  gap: 4px;
+}
+
+.title {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 85;
+  font-size: clamp(26px, 3.4vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.compact .title {
+  font-size: clamp(22px, 2.1vw, 28px);
+}
+
+.sub,
+.xLabel,
+.yTick,
+.xTick {
+  font-size: 14px;
+  color: var(--fg-dim);
+}
+
+/* room on the left for the y numbers, on top for the end label and below
+   for the x numbers */
+.plot {
+  position: relative;
+  height: clamp(220px, 30vw, 360px);
+  margin: 40px 12px 30px 50px;
+}
+.compact .plot {
+  height: clamp(170px, 19vw, 230px);
+  margin-top: 34px;
+}
+
+.gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule-soft);
+}
+.yTick {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 0;
+  translate: 0 -50%;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.xTick {
+  position: absolute;
+  top: calc(100% + 10px);
+  translate: -50% 0;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.xLabel {
+  display: block;
+  padding-left: 50px;
+  text-align: center;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lines polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.mainLine {
+  stroke: var(--accent);
+  stroke-width: 4px;
+}
+.restLine {
+  stroke: var(--line-rest);
+  stroke-width: 2px;
+}
+
+.dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  translate: -50% 50%;
+}
+
+.mainLabel,
+.restLabel {
+  position: absolute;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.mainLabel {
+  right: 12px;
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.mainLabel strong {
+  font-weight: 800;
+}
+.restLabel {
+  right: 0;
+  margin-bottom: 7px;
+  display: grid;
+  justify-items: end;
+  font-size: 14px;
+  color: var(--fg-mid);
+}
+
+/* ---- hover and keyboard readout, project page only ---- */
+.crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+}
+.hit {
+  position: absolute;
+  top: -12px;
+  bottom: -28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: crosshair;
+}
+.tip {
+  position: absolute;
+  top: 34%;
+  z-index: 2;
+  display: grid;
+  gap: 3px;
+  margin-left: 14px;
+  padding: 10px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--butter);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tipLeft {
+  margin-left: -14px;
+  translate: -100% 0;
+}
+.tipHead {
+  font-weight: 700;
+}
+.tipRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.tipRow i {
+  width: 14px;
+  border-radius: 2px;
+}
+.keyMain {
+  height: 4px;
+  background: var(--accent);
+}
+.keyRest {
+  height: 2px;
+  background: var(--line-rest);
+}
+
+.note {
+  max-width: 68ch;
+  margin: 18px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--fg-mid);
+  text-wrap: pretty;
+}
+
+.data {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.data summary {
+  width: fit-content;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.data table {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.data th,
+.data td {
+  padding: 7px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.data th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.data thead th {
+  font-weight: 700;
+  vertical-align: bottom;
+}
+.data tbody th {
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .data table {
+    font-size: 14px;
+  }
+  .data th,
+  .data td {
+    padding-inline: 4px;
+  }
+}

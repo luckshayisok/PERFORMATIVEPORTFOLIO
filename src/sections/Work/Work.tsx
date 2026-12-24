@@ -4,6 +4,7 @@ import { chapters, work } from '../../data/site';
 import { gsap, useGSAP } from '../../lib/gsap';
 import { Emoji } from '../../components/Emoji/Emoji';
 import { Art } from '../../components/Art';
+import { Benchmark } from '../../components/Benchmark/Benchmark';
 import styles from './Work.module.css';
 
 /* a sheet is roughly half the measure, the full measure on small screens */
@@ -85,6 +86,8 @@ export function Work({ reduced }: { reduced: boolean }) {
                 </div>
               )}
 
+              {item.bench && <Benchmark bench={item.bench} compact />}
+
               {item.llm && <span className={styles.llm}>LLM inside</span>}
 
               <h3 className={styles.name}>
@@ -94,7 +97,7 @@ export function Work({ reduced }: { reduced: boolean }) {
               </h3>
 
               <p className={styles.tagline}>{item.tagline}</p>
-              {!item.shot && <p className={styles.summary}>{item.summary[0]}</p>}
+              {!item.shot && !item.bench && <p className={styles.summary}>{item.summary[0]}</p>}
 
               <span className={styles.tags}>
                 {item.tags.slice(0, 4).map((t) => (
@@ -110,7 +113,7 @@ export function Work({ reduced }: { reduced: boolean }) {
                 </span>
                 {item.demo && (
                   <a className={styles.linkBtn} href={item.demo} target="_blank" rel="noreferrer noopener">
-                    Live site
+                    {item.demoLabel ?? 'Live site'}
                     <span className="sr-only"> for {item.name}</span>
                   </a>
                 )}
