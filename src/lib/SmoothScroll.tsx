@@ -83,9 +83,11 @@ export function SmoothScrollProvider({
         const el =
           typeof target === 'string' ? document.querySelector(target) : target;
         if (el instanceof HTMLElement) {
+          // Lenis reads scroll-margin-top by itself; window.scrollTo does not
+          const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
           window.scrollTo(
             0,
-            el.getBoundingClientRect().top + window.scrollY + offset,
+            el.getBoundingClientRect().top + window.scrollY - margin + offset,
           );
         }
       },

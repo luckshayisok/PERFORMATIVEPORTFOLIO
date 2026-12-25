@@ -45,6 +45,8 @@
   --gutter: clamp(18px, 4vw, 56px);
   --maxw: 1320px;
   --step: clamp(64px, 9vw, 128px);
+  /* height of the fixed header */
+  --header: 80px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pop: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -145,6 +147,13 @@ video {
   max-width: var(--maxw);
   margin: 0 auto;
   padding-inline: var(--gutter);
+}
+
+/* On narrow screens a section's own padding is shorter than the fixed header,
+   so a link to it would tuck its first line underneath. Stop short by the
+   difference, plus a little air. Wide screens already clear it. */
+main > section[id] {
+  scroll-margin-top: max(0px, calc(var(--header) + 14px - var(--step)));
 }
 
 /* a small pill that says which part of the page you are on */
