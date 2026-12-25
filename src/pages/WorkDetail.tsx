@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
-import { work } from '../data/site';
+import { work, type WorkLabel } from '../data/site';
 import { gsap, useGSAP, ScrollTrigger } from '../lib/gsap';
 import { RevealText } from '../components/RevealText';
 import { usePageTransition } from '../components/Transition/Transition';
@@ -12,6 +12,13 @@ import { NotFound } from './NotFound';
 import styles from './WorkDetail.module.css';
 
 const SHOT_SIZES = '(max-width: 860px) 92vw, 760px';
+
+/** what each project's label is called on its page */
+const KIND: Record<WorkLabel, string> = {
+  CLIENT: 'Client',
+  PERSONAL: 'Personal',
+  'TAKE-HOME': 'Take-home',
+};
 
 export function WorkDetail({ reduced }: { reduced: boolean }) {
   const { slug } = useParams();
@@ -93,7 +100,7 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
             </Art>
           </span>
           <span className={styles.id}>
-            {item.label === 'CLIENT' ? 'Client project' : 'Personal project'}, {item.year}
+            {KIND[item.label]} project, {item.year}
           </span>
         </div>
 
@@ -146,7 +153,7 @@ export function WorkDetail({ reduced }: { reduced: boolean }) {
         <dl className={styles.meta}>
           <div className={styles.metaCell}>
             <dt>Type</dt>
-            <dd>{item.label === 'CLIENT' ? 'Client' : 'Personal'}</dd>
+            <dd>{KIND[item.label]}</dd>
           </div>
           <div className={styles.metaCell}>
             <dt>Year</dt>

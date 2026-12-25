@@ -160,15 +160,15 @@ export const mascot = {
 
 export const navLinks = [
   { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
   { label: 'Toolkit', href: '#stack' },
   { label: 'Memes', href: '#memes' },
-  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ] as const;
 
 import type { PlateKind } from '../lib/plot';
 
-export type WorkLabel = 'CLIENT' | 'PERSONAL';
+export type WorkLabel = 'CLIENT' | 'PERSONAL' | 'TAKE-HOME';
 
 /** A benchmark drawn as a line chart: one main line against its baselines. */
 export type Bench = {
@@ -352,7 +352,7 @@ export const work: WorkItem[] = [
     tagline: 'An AI interview coach that talks back.',
     year: '2026',
     role: 'Author',
-    tags: ['LLM grading', 'Voice AI', 'Next.js', 'Monaco'],
+    tags: ['LLM grading', 'Voice AI', 'React', 'Express'],
     summary: [
       'An interview coach with three rounds: timed MCQs generated for any topic and difficulty, a spoken voice interview, and a coding round in a Monaco editor.',
       'Answers are scored server-side with explanations and a per-topic weak-area breakdown. Voice transcripts are graded on communication, technical accuracy, STAR structure, confidence and filler words.',
@@ -362,7 +362,7 @@ export const work: WorkItem[] = [
       'A Vapi voice agent runs technical, behavioural or mixed interviews and grades the transcript.',
       'Progress dashboard with XP, levels, streaks, badges and a leaderboard.',
     ],
-    stack: ['Next.js', 'TypeScript', 'Vapi', 'Monaco Editor', 'Auth'],
+    stack: ['React (Vite)', 'JavaScript', 'Express', 'MongoDB', 'Vapi', 'Monaco Editor'],
     repo: 'https://github.com/luckshayisok/prepify',
     demo: 'https://prepify-chi.vercel.app',
     shot: {
@@ -375,6 +375,40 @@ export const work: WorkItem[] = [
     },
     plate: 'orbits',
     commits: 25,
+  },
+  {
+    code: 'RLY',
+    id: 'RLY 12-26-10',
+    slug: 'relay',
+    emoji: '📮',
+    label: 'TAKE-HOME',
+    name: 'Relay',
+    tagline: 'Webhooks that survive your app going down.',
+    year: '2026',
+    role: 'Author',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
+    summary: [
+      'Stripe, Shopify and GitHub tell your server what happened by sending it a request. Relay sits in between: it saves every event before it answers, delivers it to each of your apps separately, and keeps trying while one is down.',
+      'One Postgres holds the events, the queue and the history. An event is written in the same transaction as every delivery it owes, so the two cannot drift apart.',
+    ],
+    highlights: [
+      'A worker holds each delivery on a lease. If it dies halfway, the next one sends the event again.',
+      'Every app has its own limited slots, so one that hangs does not hold up the others.',
+      'Three different events failing at one app within five minutes become one outage, with one button to replay what it missed.',
+      'The tests run against a real Postgres, and kill a real worker in the middle of a request.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Vitest'],
+    repo: 'https://github.com/luckshayisok/relay',
+    shot: {
+      src: '/work/relay-1600.jpg',
+      srcSet: '/work/relay-800.jpg 800w, /work/relay-1600.jpg 1600w',
+      webpSet: '/work/relay-800.webp 800w, /work/relay-1600.webp 1600w',
+      width: 1600,
+      height: 1000,
+      alt: 'Relay after an outage, with made-up data: “35 events need you”, a button to replay 34 of them, and the last 24 hours drawn as one mark per event.',
+    },
+    plate: 'strata',
+    commits: 45,
   },
   {
     code: 'MED',
@@ -415,13 +449,13 @@ export const work: WorkItem[] = [
     role: 'Author',
     tags: ['React', 'TypeScript', 'Django REST', 'PostgreSQL'],
     summary: [
-      'An employee attendance and geofencing system: a React dashboard for the web, with shared types, services and utilities factored out for a React Native client.',
-      'Attendance is bound to location, so a check-in only counts inside the boundary it belongs to.',
+      'An employee attendance system with geofencing: a React dashboard, and a Django REST API that compares each location it is sent with the site boundaries.',
+      'Sharing a location inside a site checks you in. Checking in by hand works too, and the log keeps the two apart.',
     ],
     highlights: [
       'React + Vite dashboard for administering sites and attendance.',
-      'Shared types and services split out so web and mobile stay in step.',
-      'Geofenced check-in rather than honour-system attendance.',
+      'Automatic check-in the first time a location falls inside a site, measured with the haversine formula.',
+      'Backend tests for the attendance rules and for points inside, outside and on a boundary.',
     ],
     stack: ['React (Vite)', 'TypeScript', 'Redux Toolkit', 'Django REST', 'PostgreSQL'],
     repo: 'https://github.com/luckshayisok/GEONIX',
@@ -472,32 +506,6 @@ export const work: WorkItem[] = [
     plate: 'orbits',
     commits: 7,
   },
-  {
-    code: 'JOB',
-    id: 'JOB 07-26-08',
-    slug: 'job-monitor',
-    art: '/stickers/job-monitor.webp',
-    emoji: '📨',
-    label: 'PERSONAL',
-    name: 'Job Monitor',
-    tagline: 'Watches Naukri, then applies from WhatsApp.',
-    year: '2026',
-    role: 'Author',
-    tags: ['Python', 'Automation', 'SQLite', 'WhatsApp'],
-    summary: [
-      'Scrapes Naukri search results through a logged-in browser session, filters by skills, experience, location, remote or hybrid, blacklist, whitelist and recency, then pushes what survives to Telegram, Discord, email or WhatsApp.',
-      'Every result is deduped against a local SQLite database, so the same job never arrives twice. Replying “apply 3” on WhatsApp submits a one-click application.',
-    ],
-    highlights: [
-      'Session-based scraping — no password is ever stored.',
-      'SQLite dedupe so a listing is only ever delivered once.',
-      'Reply-to-apply over WhatsApp, driving the one-click application flow.',
-    ],
-    stack: ['Python', 'Browser automation', 'SQLite', 'Telegram', 'WhatsApp'],
-    repo: 'https://github.com/luckshayisok/job_automation',
-    plate: 'weave',
-    commits: 1,
-  },
 ];
 
 export type StackRow = {
@@ -521,7 +529,7 @@ export const stack: StackRow[] = [
       'Prompt engineering',
       'Semantic search',
     ],
-    colB: ['Vector embeddings', 'Cosine similarity', 'Voice agents (Vapi)'],
+    colB: ['Vector embeddings', 'Voice agents (Vapi)'],
     from: 'ASK',
     to: 'ANS',
   },
@@ -529,8 +537,8 @@ export const stack: StackRow[] = [
     code: 'AIT',
     id: 'AIT 02-26-02',
     title: 'AI tooling',
-    colA: ['LangChain', 'Sentence-Transformers', 'MiniLM', 'tree-sitter'],
-    colB: ['FAISS', 'Chroma', 'NumPy', 'Pandas'],
+    colA: ['PyTorch', 'Triton', 'Rasa (NLU)', 'LangChain', 'Sentence-Transformers'],
+    colB: ['MiniLM', 'tree-sitter', 'FAISS', 'Chroma', 'NumPy', 'Pandas'],
     from: 'TXT',
     to: 'VEC',
   },
@@ -548,7 +556,7 @@ export const stack: StackRow[] = [
     id: 'FRM 04-26-04',
     title: 'Frameworks',
     colA: ['React.js', 'Next.js', 'Node.js', 'Express.js'],
-    colB: ['Django', 'Electron.js', 'Redux Toolkit'],
+    colB: ['FastAPI', 'Django', 'Electron.js', 'Redux Toolkit'],
     from: 'API',
     to: 'APP',
   },
@@ -556,8 +564,8 @@ export const stack: StackRow[] = [
     code: 'DAT',
     id: 'DAT 05-26-05',
     title: 'Databases',
-    colA: ['PostgreSQL', 'SQL', 'Prisma'],
-    colB: ['MongoDB', 'FAISS (Vector DB)'],
+    colA: ['PostgreSQL', 'Prisma'],
+    colB: ['MongoDB'],
     from: 'ROW',
     to: 'IDX',
   },
@@ -565,7 +573,7 @@ export const stack: StackRow[] = [
     code: 'DEV',
     id: 'DEV 06-26-06',
     title: 'Dev tools',
-    colA: ['Git', 'GitHub', 'VS Code'],
+    colA: ['Git'],
     colB: ['Postman', 'CI/CD basics'],
     from: 'DIF',
     to: 'SHP',

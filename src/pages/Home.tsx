@@ -36,9 +36,9 @@ export function Home({ reduced }: { reduced: boolean }) {
     <main id="main">
       <Hero reduced={reduced} onOpenResume={openResume} />
       <Work reduced={reduced} />
+      <About reduced={reduced} />
       <Stack reduced={reduced} />
       <Memes reduced={reduced} />
-      <About reduced={reduced} />
       <Contact reduced={reduced} onOpenResume={openResume} />
 
       <Resume open={resumeOpen} onClose={closeResume} />
